@@ -17,6 +17,10 @@ window.EN={
 "芝加哥住宿｜Airbnb 兩房（3 晚）": "Chicago lodging | Airbnb 2-bedroom (3 nights)",
 "2/25–2/28，含稅 US$536.78，3 人平分；2/11 前可免費取消": "2/25–2/28, US$536.78 incl. taxes, split by 3; free cancellation until 2/11",
 "2/3 扣款": "Charged 2/3",
+"費城住宿｜Airbnb 三房（5 晚）": "Philadelphia lodging | Airbnb 3-bedroom (5 nights)",
+"2/28–3/5，含稅 US$866.71，3 人平分；2/23 前可免費取消": "2/28–3/5, US$866.71 incl. taxes, split by 3; free cancellation until 2/23",
+"2/16 扣款": "Charged 2/16",
+"Airbnb 房源 ↗": "Airbnb listing ↗",
 
 "芝加哥": "Chicago",
 "紐約": "New York",
