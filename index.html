@@ -368,7 +368,7 @@ h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .cs{padding:18px 20px}.cs b{font-weight:400;font-size:32px;letter-spacing:-.01em}
 .cr b{font-weight:500}.lh-price{font-weight:400}.lh-p b{font-weight:500}
 .fl.fl-eva,.fl.fl-dom{background:var(--card);color:var(--ink)}.fl::after{display:none}
-.fl h3{color:var(--mute)}.fl p{color:var(--ink);font-weight:400;font-size:24px}.fl small{color:var(--mute)}
+.fl h3{color:var(--mute)}.fl p{color:var(--ink);font-weight:400;font-size:22px;white-space:normal;line-height:1.25}.fl small{color:var(--mute)}
 .tk .l,.dn{background:var(--soft);border:0;box-shadow:none}
 .tk .l span,.dn span{background:none;color:var(--red);font-weight:600}
 .tk .l b,.dn b{font-weight:500}
@@ -405,12 +405,8 @@ a.cd:hover{transform:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
 <section class="panel" id="p-ov" data-tab="ov">
 <h2 id="thead"></h2>
 <div class="tickets" id="tickets"></div>
-<p class="tknote" data-i="票價為 TickPick 2026/11/12 查到的單張最低起價（含費用），會隨時間浮動。">票價為 TickPick 2026/11/12 查到的單張最低起價（含費用），會隨時間浮動。</p>
 <h2 data-i="機票">機票</h2>
 <div class="flights" id="flights"></div>
-<h2 data-i="長程機票選項（參考）">長程機票選項（參考）</h2>
-<div class="lh" id="lh"></div>
-<p class="tknote" data-i="價格為 Google Flights 2026/10/6 查到的 1 位成人來回總價（含稅），會隨時間浮動，以實際訂票頁為準。連結會開啟該航班組合的搜尋結果。">價格為 Google Flights 2026/10/6 查到的 1 位成人來回總價（含稅），會隨時間浮動，以實際訂票頁為準。連結會開啟該航班組合的搜尋結果。</p>
 </section>
 <section class="panel" id="p-map" data-tab="map">
 <h2 data-i="路線地圖｜怎麼飛、怎麼走">路線地圖｜怎麼飛、怎麼走</h2>
@@ -450,63 +446,63 @@ a.cd:hover{transform:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="trip-map.js?v=6"></script>
 <script src="trip-leaflet.js?v=9"></script>
-<script src="en.js?v=29"></script>
+<script src="en.js?v=30"></script>
 <script>
 const PLANS={
-c:{title:"美東七六人追球之旅 芝加哥・費城版 2027.02.25–03.08",route:"<div class=\"node\" style=\"--c:var(--chi)\"><i></i><b>芝加哥</b><span>2/25–2/28</span></div>\n<div class=\"seg\"><em>飛機約 2h05</em></div>\n<div class=\"node\" style=\"--c:var(--phi)\"><i></i><b>費城</b><span>2/28–3/5</span></div>\n<div class=\"seg\"><em>Amtrak 約 2–3h</em></div>\n<div class=\"node\" style=\"--c:var(--was)\"><i></i><b>華盛頓</b><span>3/5–3/6</span></div>\n",stats:"<div><strong>3</strong>場 NBA 比賽</div><div><strong>3</strong>座城市</div><div><strong>9</strong>晚住宿</div>",thead:"三場比賽",tickets:"<div class=\"tk\"><div class=\"l\"><b>2/27</b><span>週六</span></div><div class=\"r\"><h3>籃網 @ 公牛</h3><p>7:00 PM CT｜United Center<br>芝加哥（公牛主場，美東時間 8:00 PM）</p><span class=\"tag\">公牛主場</span> <span class=\"tag got\">已購票</span> <span class=\"price\">121 區 Row 10・每人 US$218</span><div class=\"seat\" data-a=\"uc\" data-s=\"121\"></div><small class=\"seatcap\">示意圖，紅色是我們的區：下層側邊，靠近中線</small></div></div>\n<div class=\"tk\"><div class=\"l\"><b>3/3</b><span>週三</span></div><div class=\"r\"><h3>黃蜂 @ 七六人</h3><p>7:00 PM ET｜Xfinity Mobile Arena<br>費城（主場）</p><span class=\"tag\">主場</span> <span class=\"tag got\">已購票</span> <span class=\"price\">Club C3 區 Row 7・Seat 10–12・每人 US$161.33</span><div class=\"seat\" data-a=\"xf\" data-s=\"CB3\"></div><small class=\"seatcap\">示意圖，紅色是我們的區：側邊 Club 區，在下層座位後方；走 Premium Entrance 貴賓入口。每張票含 US$25 餐飲額度，在攤位結帳時掃 App 裡的 Voucher（Voucher 不能轉，留在主帳號手機）</small></div></div>\n<div class=\"tk\"><div class=\"l\"><b>3/4</b><span>週四</span></div><div class=\"r\"><h3>湖人 @ 七六人</h3><p>7:00 PM ET｜Xfinity Mobile Arena<br>費城（主場）</p><span class=\"tag\">全國轉播 Prime Video</span> <span class=\"tag got\">已購票</span> <span class=\"price\">104 區 Row 12・每人 US$611</span><div class=\"seat\" data-a=\"xf\" data-s=\"104\"></div><small class=\"seatcap\">示意圖，紅色是我們的區：下層側邊靠角落，第 12 排</small></div></div>\n",flights:"<div class=\"fl\"><h3>去程｜長榮 BR056</h3><p>2/25 TPE → ORD</p><small>20:00 桃園起飛 → 19:35 抵達芝加哥歐海爾（同日）<br>時間以電子機票為準</small></div>\n<div class=\"fl\"><h3>國內段｜芝加哥 → 費城（已訂）</h3><p>2/28 ORD → PHL</p><small>美國航空 AA 2974，08:40 → 11:45（當地時間），直飛約 2 小時 5 分<br>ORD 航廈 3；2/27 晚上有球賽，所以挑了 08:40 這班</small></div>\n<div class=\"fl\"><h3>機票與交通費（每人）</h3><p>NT$49,148 ＋ US$299.40</p><small>長榮來回（台北 ⇄ 美國）NT$49,148<br>國內段：機票 ORD → PHL US$270.40 ＋ 火車 PHL → WAS US$29（3 人共 US$87，平分）<br>火車是 Amtrak 185 次，3/5 10:55 → 12:52，Flex 票；金額為訂票時的報價</small></div>\n<div class=\"fl\"><h3>回程｜長榮 BR03</h3><p>3/6 IAD → TPE</p><small>3/6（六）23:55 華盛頓杜勒斯起飛 → 3/8（一）06:05 抵達桃園第二航廈</small></div>\n",transport:"<h2>城市間交通（全程不租車）</h2>\n<div class=\"box\"><ul>\n<li><b>2/28 芝加哥 → 費城</b>：搭飛機，ORD → PHL 直飛約 2 小時 5 分，時差 +1 小時（費城比芝加哥快）。機場線（SEPTA）到 Center City 約 25–30 分鐘。</li>\n<li><b>3/5 費城 → 華盛頓</b>：搭 Amtrak Northeast Regional 185 次，10:55 從 30th Street 站出發，12:52 抵達 Union Station，約 2 小時，Flex 票（出發前可全額退、可免費改期），3 人共約 US$87。</li>\n<li>全程不租車，避開冬季開車的風險。芝加哥、費城、華盛頓都用地鐵與叫車，不用停車費。</li>\n<li>2/28 到 3/3 第一場費城球賽之間有 3 天緩衝，萬一 2/28 的班機取消，還來得及改飛。</li>\n<li>2 月底東北部有暴風雪風險，航班與火車都可能延誤，出發前看天氣預報，行程保留彈性。</li>\n</ul></div>\n\n<h2>出發前確認</h2>\n<div class=\"box warn\"><ul>\n<li>ESTA 在出發前 72 小時以前辦好。</li>\n<li>三場球票已在 TickPick 買好（每場 3 張連號）。出發前打開 Ticketmaster 或七六人 App，確認三場都已接收；進場用手機出示，可以先在 App 裡各轉 1 張給同行朋友。球場禁帶大背包，行李記得先放飯店。</li>\n<li>2/27 公牛主場開賽是芝加哥時間晚上 7:00（美東 8:00），United Center 在市區西邊，賽後人多，先查好回程的公車、地鐵或叫車。</li>\n<li>2/28 要搭早班機，2/27 看完球回飯店就先把行李收好，隔天直接出門。</li>\n<li>球賽時間以 NBA 官方公佈為準，之後仍可能調整；預訂不可退的機票與住宿前請再確認一次賽程。</li>\n<li>回程 BR03 是 3/6 23:55 起飛，所以 3/5 要在華盛頓住一晚，3/6 退房後白天逛景點，傍晚前往機場。</li>\n<li>長榮華盛頓航線每週只飛四班，改票空間比較小。</li>\n</ul></div>\n\n",
+c:{title:"美東七六人追球之旅 芝加哥・費城版 2027.02.25–03.08",route:"<div class=\"node\" style=\"--c:var(--chi)\"><i></i><b>芝加哥</b><span>2/25–2/28</span></div>\n<div class=\"seg\"><em>飛機約 2h05</em></div>\n<div class=\"node\" style=\"--c:var(--phi)\"><i></i><b>費城</b><span>2/28–3/5</span></div>\n<div class=\"seg\"><em>Amtrak 約 2–3h</em></div>\n<div class=\"node\" style=\"--c:var(--was)\"><i></i><b>華盛頓</b><span>3/5–3/6</span></div>\n",stats:"<div><strong>3</strong>場 NBA 比賽</div><div><strong>3</strong>座城市</div><div><strong>9</strong>晚住宿</div>",thead:"三場比賽",tickets:"<div class=\"tk\"><div class=\"l\"><b>2/27</b><span>週六</span></div><div class=\"r\"><h3>籃網 @ 公牛</h3><p>7:00 PM CT｜United Center<br>芝加哥（公牛主場，美東時間 8:00 PM）</p><span class=\"tag\">公牛主場</span> <span class=\"tag got\">已購票</span> <span class=\"price\">121 區 Row 10・每人 US$218</span><div class=\"seat\" data-a=\"uc\" data-s=\"121\"></div><small class=\"seatcap\">示意圖，紅色是我們的區：下層側邊，靠近中線</small></div></div>\n<div class=\"tk\"><div class=\"l\"><b>3/3</b><span>週三</span></div><div class=\"r\"><h3>黃蜂 @ 七六人</h3><p>7:00 PM ET｜Xfinity Mobile Arena<br>費城（主場）</p><span class=\"tag\">主場</span> <span class=\"tag got\">已購票</span> <span class=\"price\">Club C3 區 Row 7・Seat 10–12・每人 US$161.33</span><div class=\"seat\" data-a=\"xf\" data-s=\"CB3\"></div><small class=\"seatcap\">示意圖，紅色是我們的區：側邊 Club 區，在下層座位後方；走 Premium Entrance 貴賓入口。每張票含 US$25 餐飲額度，在攤位結帳時掃 App 裡的 Voucher（Voucher 不能轉，留在主帳號手機）</small></div></div>\n<div class=\"tk\"><div class=\"l\"><b>3/4</b><span>週四</span></div><div class=\"r\"><h3>湖人 @ 七六人</h3><p>7:00 PM ET｜Xfinity Mobile Arena<br>費城（主場）</p><span class=\"tag\">全國轉播 Prime Video</span> <span class=\"tag got\">已購票</span> <span class=\"price\">104 區 Row 12・每人 US$611</span><div class=\"seat\" data-a=\"xf\" data-s=\"104\"></div><small class=\"seatcap\">示意圖，紅色是我們的區：下層側邊靠角落，第 12 排</small></div></div>\n",flights:"<div class=\"fl\"><h3>去程｜長榮 BR056</h3><p>2/25 TPE → ORD</p><small>20:00 桃園起飛 → 19:35 抵達芝加哥歐海爾（同日）<br>時間以電子機票為準</small></div>\n<div class=\"fl\"><h3>國內段｜芝加哥 → 費城（已訂）</h3><p>2/28 ORD → PHL</p><small>美國航空 AA 2974，08:40 → 11:45（當地時間），直飛約 2 小時 5 分<br>ORD 航廈 3；2/27 晚上有球賽，所以挑了 08:40 這班</small></div>\n<div class=\"fl\"><h3>機票與交通費（每人）</h3><p>NT$49,148 ＋ US$299.40</p><small>長榮來回（台北 ⇄ 美國）NT$49,148<br>國內段：機票 ORD → PHL US$270.40 ＋ 火車 PHL → WAS US$29（3 人共 US$87，平分）<br>火車是 Amtrak 185 次，3/5 10:55 → 12:52，Flex 票；金額為訂票時的報價</small></div>\n<div class=\"fl\"><h3>回程｜長榮 BR03</h3><p>3/6 IAD → TPE</p><small>3/6（六）23:55 華盛頓杜勒斯起飛 → 3/8（一）06:05 抵達桃園第二航廈</small></div>\n",transport:"<h2>城市間交通（全程不租車）</h2>\n<div class=\"box\"><ul>\n<li><b>2/28 芝加哥 → 費城</b>：搭飛機，ORD → PHL 直飛約 2 小時 5 分，時差 +1 小時（費城比芝加哥快）。機場線（SEPTA）到 Center City 約 25–30 分鐘。</li>\n<li><b>3/5 費城 → 華盛頓</b>：搭 Amtrak Northeast Regional 185 次，10:55 從 30th Street 站出發，12:52 抵達 Union Station，約 2 小時，Flex 票（出發前可全額退、可免費改期），3 人共約 US$87。</li>\n<li>全程不租車，避開冬季開車的風險。芝加哥、費城、華盛頓都用地鐵與叫車，不用停車費。</li>\n<li>2/28 到 3/3 第一場費城球賽之間有 3 天緩衝，萬一 2/28 的班機取消，還來得及改飛。</li>\n<li>2 月底東北部有暴風雪風險，航班與火車都可能延誤，出發前看天氣預報，行程保留彈性。</li>\n</ul></div>\n\n<h2>出發前確認</h2>\n<div class=\"box warn\"><ul>\n<li>ESTA 在出發前 72 小時以前辦好。</li>\n<li>三場球票已在 TickPick 買好（每場 3 張連號）。出發前打開 Ticketmaster 或七六人 App，確認三場都已接收；進場用手機出示，可以先在 App 裡各轉 1 張給同行朋友。球場禁帶大背包，行李記得先放飯店。</li>\n<li>2/27 公牛主場開賽是芝加哥時間晚上 7:00（美東 8:00），United Center 在市區西邊，賽後人多，先查好回程的公車、地鐵或叫車。</li>\n<li>2/28 要搭早班機，2/27 看完球回飯店就先把行李收好，隔天直接出門。</li>\n<li>回程 BR03 是 3/6 23:55 起飛，所以 3/5 要在華盛頓住一晚，3/6 退房後白天逛景點，傍晚前往機場。</li>\n<li>長榮華盛頓航線每週只飛四班，改票空間比較小。</li>\n</ul></div>\n\n",
 C:{chi:"芝加哥",phi:"費城",was:"華盛頓"},
 D:[
-{n:1,d:"2/25",w:"四",c:"chi",t:"台北出發，抵達芝加哥",m:"TPE → ORD",s:"芝加哥市區（Loop 或 River North）",i:[
+{n:1,d:"2/25",w:"四",c:"chi",t:"台北出發，抵達芝加哥",m:"TPE → ORD",s:"芝加哥 Logan Square（Airbnb）",i:[
 ["晚","抵達歐海爾機場","入境後搭藍線地鐵進市區約 45 分鐘，或叫車。"],
 ["晚","Check-in 與晚餐","先吃一份芝加哥熱狗，別加番茄醬。早點睡調時差。"]]},
-{n:2,d:"2/26",w:"五",c:"chi",t:"芝加哥一日精華",m:"步行＋地鐵",s:"芝加哥市區（Loop 或 River North）",i:[
+{n:2,d:"2/26",w:"五",c:"chi",t:"芝加哥一日精華",m:"步行＋地鐵",s:"芝加哥 Logan Square（Airbnb）",i:[
 ["09:00","芝加哥藝術博物館","印象派收藏很強，約 2.5 小時。"],
 ["12:00","千禧公園・雲門","午餐後拍鏡面大豆，順著河畔步道走。"],
 ["14:00","Magnificent Mile 與 Garrett 爆米花","起司加焦糖的混合口味值得排隊。"],
 ["16:45","威利斯大樓 Skydeck","挑日落前後上去，提前訂票。"],
 ["19:00","深盤披薩","Lou Malnati's 或 Giordano's，烤製約 45 分鐘，建議先預約。建議先預約。"]]},
-{n:3,d:"2/27",w:"六",c:"chi",g:1,t:"芝加哥｜籃網 @ 公牛",m:"地鐵＋叫車",s:"芝加哥市區（Loop 或 River North）",i:[
+{n:3,d:"2/27",w:"六",c:"chi",g:1,t:"芝加哥｜籃網 @ 公牛",m:"地鐵＋叫車",s:"芝加哥 Logan Square（Airbnb）",i:[
 ["10:00","菲爾德自然史博物館或科學與工業博物館","擇一，約 3 小時，冬季人潮較少。"],
 ["13:30","午餐：芝加哥中國城","Chinatown 在南邊，紅線 Cermak–Chinatown 站，吃到熟悉的味道。"],
 ["15:30","芝加哥文化中心與千禧公園","文化中心免費，天花板的蒂芙尼穹頂很漂亮。"],
 ["17:30","賽前晚餐","球場在市區西邊，建議在 West Loop 吃。"],
 ["18:15","前往 United Center","在市區西側，搭公車或叫車，賽後人多，先查回程路線。"],
 ["19:00","NBA：籃網 @ 公牛 🏀","芝加哥時間晚上 7:00 開賽。公牛主場，全美最知名的球場之一，麥可・喬丹雕像在外面。賽後回飯店先收好行李，明天搭早班機。座位：121 區 Row 10。"]]},
-{n:4,d:"2/28",w:"日",c:"phi",t:"芝加哥 → 費城（搭飛機）",m:"ORD → PHL 約 2h05",s:"費城 Center City",i:[
+{n:4,d:"2/28",w:"日",c:"phi",t:"芝加哥 → 費城（搭飛機）",m:"ORD → PHL 約 2h05",s:"費城 Northern Liberties（Airbnb）",i:[
 ["06:00","退房，前往 ORD 機場","若搭 08:40 班機。藍線約 45 分鐘，國內線至少提前 1.5–2 小時到。"],
 ["例 08:40","ORD → PHL 飛行","直飛約 2 小時 5 分，費城時間 11:45 抵達（芝加哥比費城慢 1 小時）。"],
-["13:30","入住費城 Center City，午餐","機場線到市區約 25–30 分鐘；午餐可去雷丁車站市場，老字號室內市場。"],
+["13:30","抵達費城，午餐（Airbnb 15:00 後入住）","機場線到市區約 25–30 分鐘；午餐可去雷丁車站市場，老字號室內市場。"],
 ["15:30","Rittenhouse Square 散步","Center City 的小公園，天氣冷就改在室內逛。"],
 ["18:00","晚餐","市政廳附近。早起又趕路，今晚早點休息。"]]},
-{n:5,d:"3/1",w:"一",c:"phi",t:"費城自由日",m:"步行＋地鐵 BSL",s:"費城 Center City",i:[
+{n:5,d:"3/1",w:"一",c:"phi",t:"費城自由日",m:"步行＋地鐵 BSL",s:"費城 Northern Liberties（Airbnb）",i:[
 ["09:30","獨立廳與自由鐘","冬季獨立廳要事先訂時段票，自由鐘免票。"],
 ["12:30","雷丁車站市場 Reading Terminal Market","老字號室內市場，午餐在這裡吃。"],
 ["14:30","Elfreth's Alley","全美最古老的住宅街，十分鐘就能逛完。"],
 ["16:00","City Hall 與 LOVE 公園","市政廳是全美最大的市政建築之一。"],
 ["18:00","晚餐","Center City 一帶。"]]},
-{n:6,d:"3/2",w:"二",c:"phi",t:"費城自由日（緩衝日）",m:"步行＋地鐵 BSL",s:"費城 Center City",i:[
+{n:6,d:"3/2",w:"二",c:"phi",t:"費城自由日（緩衝日）",m:"步行＋地鐵 BSL",s:"費城 Northern Liberties（Airbnb）",i:[
 ["10:00","美國革命博物館 Museum of the American Revolution","在獨立廳附近，約 2 小時，先查營業時間。"],
 ["13:00","午餐與自由活動","Old City 或 South Street 一帶選擇多。"],
 ["16:00","休息，整理球衣","明天晚上有球賽。"],
 ["18:00","晚餐","這天也是航班延誤的緩衝，行程不要排太滿。"]]},
-{n:7,d:"3/3",w:"三",c:"phi",g:1,t:"費城｜黃蜂 @ 七六人",m:"步行＋地鐵 BSL",s:"費城 Center City",i:[
+{n:7,d:"3/3",w:"三",c:"phi",g:1,t:"費城｜黃蜂 @ 七六人",m:"步行＋地鐵 BSL",s:"費城 Northern Liberties（Airbnb）",i:[
 ["10:00","費城藝術博物館・洛基階梯","重現跑上階梯拍照。"],
 ["13:00","午餐與自由活動","Center City 逛街，或再回雷丁車站市場吃一輪。"],
 ["16:30","吃起司牛肉堡","Pat's 與 Geno's 對面開，可兩間都試。"],
 ["17:30","搭地鐵前往球場","Broad Street Line 到 NRG 站，球場在南費城運動園區。"],
 ["19:00","NBA：黃蜂 @ 七六人 🏀","Xfinity Mobile Arena，旁邊就是 MLB 費城人球場。座位：Club C3 區 Row 7，走 Premium Entrance；每人 US$25 餐飲額度，在攤位掃 App 裡的 Voucher。"]]},
-{n:8,d:"3/4",w:"四",c:"phi",g:1,t:"費城｜湖人 @ 七六人",m:"步行＋地鐵 BSL",s:"費城 Center City",i:[
+{n:8,d:"3/4",w:"四",c:"phi",g:1,t:"費城｜湖人 @ 七六人",m:"步行＋地鐵 BSL",s:"費城 Northern Liberties（Airbnb）",i:[
 ["10:00","東州教養所 Eastern State Penitentiary","全美最著名的古蹟監獄，艾爾・卡彭待過，約 2 小時。"],
 ["13:30","Magic Gardens","南街上的馬賽克藝術空間，小而美。"],
 ["15:30","自由時間","可去 Citizens Bank Park 外觀與球隊商店，或在 Center City 逛街。"],
 ["17:30","出發前往球場","賽前先在附近吃晚餐。"],
 ["19:00","NBA：湖人 @ 七六人 🏀","最後一場，Prime Video 全國轉播，氣氛應該會滿。座位：104 區 Row 12。"]]},
-{n:9,d:"3/5",w:"五",c:"was",t:"費城 → 華盛頓",m:"Amtrak 約 2–3h，下午逛景點",s:"華盛頓 Downtown，住 1 晚",i:[
+{n:9,d:"3/5",w:"五",c:"was",t:"費城 → 華盛頓",m:"Amtrak 約 2–3h，下午逛景點",s:"華盛頓 Shaw（Airbnb），住 1 晚",i:[
 ["10:00","退房，搭 Amtrak 往華盛頓","30th Street 站上車，建議提早訂票，行李可隨身帶。"],
 ["13:00","抵達 Union Station，入住","搭 Metro 或步行到飯店，先放行李。"],
 ["14:00","國家廣場 National Mall","國會山莊、華盛頓紀念碑、林肯紀念堂一路走，約 3 小時。"],
 ["18:30","白宮外觀與晚餐","晚上林肯紀念堂有打燈。"]]},
-{n:10,d:"3/6",w:"六",c:"was",t:"華盛頓一日，夜間 BR03 返台",m:"白天景點，晚上 Metro 或叫車到 IAD",s:"退房後行李寄放飯店",i:[
+{n:10,d:"3/6",w:"六",c:"was",t:"華盛頓一日，夜間 BR03 返台",m:"白天景點，晚上 Metro 或叫車到 IAD",s:"退房後行李寄放（問房東或用 Bounce）",i:[
 ["09:30","史密森尼博物館","航空太空或自然史擇一，多數免費，部分要預約時段。"],
 ["13:00","喬治城或自由活動","Georgetown 逛街午餐，或再加一間博物館。"],
 ["18:00","晚餐，取行李","回飯店拿行李。"],
@@ -515,7 +511,7 @@ D:[
 ["23:55","長榮 BR03 起飛","直飛約 15 小時，在機上補眠。"],
 ["3/8 06:05","抵達桃園","第二航廈，回家。"]]}
 ],
-stay:[["chi","芝加哥","2/25–2/28｜3 晚","選 Loop 或 River North，靠近藍線與紅線地鐵，全程不用租車。"],["phi","費城","2/28–3/5｜5 晚","住 Center City，搭 Broad Street Line 去球場最方便。"],["was","華盛頓","3/5–3/6｜1 晚","住 Downtown 或靠近 Metro 站，3/6 退房後行李寄放飯店，晚上再去 IAD。"]],
+stay:[["chi","芝加哥","2/25–2/28｜3 晚","已訂 Airbnb 兩房，在 Logan Square，靠近藍線地鐵，進市區和往 O'Hare 機場都方便。"],["phi","費城","2/28–3/5｜5 晚","已訂 Airbnb 三房（Book Binder），在 Northern Liberties，Spring Garden 站走路約 9 分鐘；去球場叫車約 13 分鐘。"],["was","華盛頓","3/5–3/6｜1 晚","已訂 Airbnb 兩房，在 Shaw，Shaw-Howard U 站走路 3–4 分鐘。3/6 退房後行李要寄放（問房東或用 Bounce），晚上再去 IAD。"]],
 wx:[["chi","芝加哥","約 -6 ~ 2°C，風大且濕冷。"],["phi","費城","約 -2 ~ 8°C，早晚偏冷。"],["was","華盛頓","約 0 ~ 10°C，白天較溫和。"]],
 EV:{"2/25":[["f","✈ BR056 20:00"]],"2/27":[["g","🏀 公牛"]],"2/28":[["f","✈ ORD→PHL"]],"3/3":[["g","🏀 黃蜂"]],"3/4":[["g","🏀 湖人"]],"3/6":[["f","✈ BR003 23:55"]],"3/7":[["f","✈ 飛行中"]],"3/8":[["f","✈ 06:05 抵達台北"]]},
 legs:[{mode:"fly",from:"chi",to:"phi",bend:-0.1},{mode:"train",from:"phi",to:"was"}],cities:[{k:"chi",label:"芝加哥",sub:"2/25–2/28",color:"#2f80c9"},{k:"phi",label:"費城",sub:"2/28–3/5",color:"#0b2a5b",dx:9,anchor:"start",dy:-8},{k:"was",label:"華盛頓",sub:"3/5–3/6",color:"#2f7d5b",dx:-9,anchor:"end",dy:3}],info:[{icon:"✈",title:"台北 → 芝加哥",time:"約 13.5 小時",sub:"2/25 長榮 BR056，跨太平洋，過了換日線所以同一天晚上就到。",color:"#0b2a5b"},
@@ -634,6 +630,7 @@ function smartWrap(root){
 const TFS={eva:"Gh4SCjIwMjctMDItMjUyAkJSagUSA1RQRXIFEgNPUkQaHhIKMjAyNy0wMy0wNjICQlJqBRIDSUFEcgUSA1RQRUABSAGYAQM",ua:"Gh4SCjIwMjctMDItMjUyAlVBagUSA1RQRXIFEgNPUkQaHhIKMjAyNy0wMy0wNjICVUFqBRIDRENBcgUSA1RQRUABSAGYAQM"};
 function gfUrl(k){return "https://www.google.com/travel/flights?tfs="+TFS[k]+"&hl="+(LANG==="en"?"en":"zh-TW")+"&curr=TWD"}
 function renderLonghaul(){
+ if(!$("lh"))return;
  const leg=(l,t,n)=>`<div class="lh-leg"><b>${l}</b><span>${t}</span><small>${n}</small></div>`;
  $("lh").innerHTML=`<div class="lh-card"><span class="lh-tag">目前計畫</span><h3>長榮直飛</h3><p class="lh-sub">BR056 去程・BR03 回程</p>
 ${leg("去程","2/25（四）20:00 桃園 → 19:35 芝加哥歐海爾（同日）","直飛 13 小時 35 分")}
