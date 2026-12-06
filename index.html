@@ -352,6 +352,39 @@ header .wrap{position:relative}
 .lh-note{font-size:12.5px;color:var(--mute);background:var(--soft);border-radius:12px;padding:8px 12px}
 .lh-go{margin-top:auto;display:block;text-align:center;text-decoration:none;font-size:13.5px;font-weight:700;color:#fff;background:var(--pk);padding:10px 14px;border-radius:14px;transition:transform .2s var(--spring),filter .2s}
 .lh-go:hover{filter:brightness(1.07)}.lh-go:active{transform:scale(.97)}
+
+/* ===== AssetBook 風格：系統灰底、細線卡片不用陰影、數字用一般字重、膠囊標籤 ===== */
+:root{--bg:#f2f2f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:rgba(0,0,0,.08);--soft:#f2f2f7;
+--accent:#007aff;--pk-a:#007aff;--pk-b:#007aff;--pk-c:#007aff;--red:#ff3b30;--ok:#248a3d;--warn:#c93400;--r:16px;--sh:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141415;--card:#1b1b1d;--ink:#f5f5f7;--mute:#98989d;--line:rgba(255,255,255,.08);--soft:#232325;
+--accent:#0a84ff;--pk-a:#0a84ff;--pk-b:#0a84ff;--pk-c:#0a84ff;--red:#ff453a;--ok:#30d158;--warn:#ff9f0a;--sh:none;--sea:#18191c;--land:#232325;--bord:#3a3a3c}}
+:root[data-theme="dark"]{--bg:#141415;--card:#1b1b1d;--ink:#f5f5f7;--mute:#98989d;--line:rgba(255,255,255,.08);--soft:#232325;
+--accent:#0a84ff;--pk-a:#0a84ff;--pk-b:#0a84ff;--pk-c:#0a84ff;--red:#ff453a;--ok:#30d158;--warn:#ff9f0a;--sh:none;--sea:#18191c;--land:#232325;--bord:#3a3a3c}
+body{background:var(--bg)}
+header h1{font-weight:700;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.tickets,.mapwrap,.calwrap,.dcard,.sc,.box,.lg,.cs,.ci,.fl,.stats div,.stop,.lh-card,.dchip,.dnav button{box-shadow:none;border:1px solid var(--line);border-radius:16px}
+.stats strong{font-weight:400;font-size:32px;letter-spacing:-.01em}
+.cs{padding:18px 20px}.cs b{font-weight:400;font-size:32px;letter-spacing:-.01em}
+.cr b{font-weight:500}.lh-price{font-weight:400}.lh-p b{font-weight:500}
+.fl.fl-eva,.fl.fl-dom{background:var(--card);color:var(--ink)}.fl::after{display:none}
+.fl h3{color:var(--mute)}.fl p{color:var(--ink);font-weight:400;font-size:24px}.fl small{color:var(--mute)}
+.tk .l,.dn{background:var(--soft);border:0;box-shadow:none}
+.tk .l span,.dn span{background:none;color:var(--red);font-weight:600}
+.tk .l b,.dn b{font-weight:500}
+.dchip.on{background:color-mix(in srgb,var(--ink) 8%,var(--card));color:var(--ink);border-color:var(--line);transform:none}
+.dchip.on span{color:var(--mute);opacity:1}
+.seg3 button.on b{color:var(--ink)}
+.cc{border:0;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:500;padding:1px 9px}
+.cr em.ok,.tk .r .tag.got{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.cr em.wait{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.lh-tag,.ppill{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+.tk .r .buy{background:var(--accent)}
+a.cd:hover{transform:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.tabs button.on svg{transform:none}
+.setbtn.on,.mini button.on,.mapmode button.on{box-shadow:none;background:color-mix(in srgb,var(--ink) 8%,var(--card))}
+@keyframes abfade{from{opacity:0}to{opacity:1}}
+.panel.on>*,.panel.on .tk,.panel.on .fl{animation:abfade .25s ease both;animation-delay:0s!important}
 </style>
 </head>
 <body>
