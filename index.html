@@ -29,7 +29,7 @@
 --r:18px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1);--rail:0px;--tint:11%
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
---bg:#0c0f14;--card:#151a21;--ink:#eceff4;--mute:#98a1b0;--line:#262d38;--soft:#1f2630;--raise:#2a323e;
+--skyhi:#c9d2e2;--bg:#0c0f14;--card:#151a21;--ink:#eceff4;--mute:#98a1b0;--line:#262d38;--soft:#1f2630;--raise:#2a323e;
 --court:#0b1a36;--court2:#142c57;--ball:#c9784a;
 --chi:#7d2433;--phi:#234a82;--was:#255a50;
 --accent:#93b7ec;--red:#ef8a94;--hl:#d4455a;--ok:#7cc7a2;--warn:#e0ab6f;
@@ -37,7 +37,7 @@
 --sh:0 0 0 1px #232a35
 }}
 :root[data-theme="dark"]{
---bg:#0c0f14;--card:#151a21;--ink:#eceff4;--mute:#98a1b0;--line:#262d38;--soft:#1f2630;--raise:#2a323e;
+--skyhi:#c9d2e2;--bg:#0c0f14;--card:#151a21;--ink:#eceff4;--mute:#98a1b0;--line:#262d38;--soft:#1f2630;--raise:#2a323e;
 --court:#0b1a36;--court2:#142c57;--ball:#c9784a;
 --chi:#7d2433;--phi:#234a82;--was:#255a50;
 --accent:#93b7ec;--red:#ef8a94;--hl:#d4455a;--ok:#7cc7a2;--warn:#e0ab6f;
@@ -225,8 +225,23 @@ a.cd.game{background:linear-gradient(170deg,var(--c),color-mix(in srgb,var(--c) 
 .dchip.g::after{content:"";position:absolute;right:7px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--ball)}
 .dchip.on{background:var(--c);color:#fff}.dchip.on span{color:#fff}
 .dcard{border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--sh)}
-.dh2{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 72%,#0a1020));color:#fff;padding:22px 24px 92px}
-.dh2 .sky{position:absolute;right:0;bottom:-1px;width:min(100%,460px);height:auto;color:rgba(255,255,255,.1)}
+.dh2{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 72%,#0a1020));color:#fff;padding:22px 24px 170px}
+.dh2 .sky{position:absolute;right:0;bottom:-1px;width:min(100%,460px);height:auto}
+/* 天際線：全部由城市色推出來，換色或換深淺模式會跟著變 */
+.sky{--hi:var(--skyhi,#fff)}
+.sky .a{fill:color-mix(in srgb,var(--c) 90%,var(--hi))}
+.sky .b{fill:color-mix(in srgb,var(--c) 66%,var(--hi))}
+.sky .c{fill:color-mix(in srgb,var(--c) 82%,var(--hi))}
+.sky .d{fill:color-mix(in srgb,var(--c) 62%,#0a1020)}
+.sky .h{fill:color-mix(in srgb,var(--c) 34%,var(--hi))}
+.sky .g{fill:#ffe3a8}
+.sky .fg .b{fill:color-mix(in srgb,var(--c) 46%,var(--hi))}.sky .fg .c{fill:color-mix(in srgb,var(--c) 60%,var(--hi))}.sky .fg .h{fill:color-mix(in srgb,var(--c) 14%,var(--hi))}
+.sky .k3{fill:color-mix(in srgb,var(--c) 74%,#0a1020)}
+.sky .k,.sky .k2,.sky .w{fill:none;stroke:color-mix(in srgb,var(--c) 84%,#0a1020);stroke-width:.45}
+.sky .win{stroke-width:1.2;stroke-dasharray:1.5 1.1;stroke-opacity:.62}
+.sky .k2{stroke-width:.8}.sky .x{stroke-width:1.1}
+.sky .w{stroke:color-mix(in srgb,var(--c) 40%,var(--hi));stroke-width:.7}
+.sky .t{stroke-width:1.3}.sky .t2{stroke-width:.4}
 .dn{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .dn b{font:700 72px/.85 var(--d)}.dn span{font-weight:600;font-size:17px}
 .dt{position:relative;margin-top:16px}.dt h3{font:700 30px/1.15 var(--d)}.dt p{margin-top:4px;opacity:.95}
@@ -252,10 +267,10 @@ a.cd.game{background:linear-gradient(170deg,var(--c),color-mix(in srgb,var(--c) 
 /* 住宿、交通、天氣 */
 .stay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
 .sc{border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--sh)}
-.sch{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 72%,#0a1020));color:#fff;padding:18px 20px 104px;overflow:hidden}
+.sch{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 72%,#0a1020));color:#fff;padding:18px 20px 136px;overflow:hidden}
 .sch b,.sch span{position:relative}
 .sch b{display:block;font:700 38px/1.05 var(--d)}.sch span{font-weight:500;opacity:.8}
-.sch .sky{position:absolute;left:0;bottom:-1px;width:100%;height:auto;color:rgba(255,255,255,.1)}
+.sch .sky{position:absolute;left:0;bottom:-1px;width:100%;height:auto}
 .sc>p{font-size:15px;line-height:1.65;padding:16px 20px 20px}
 .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:28px}
 .wx div{border-top:2px solid var(--c);padding-top:12px}.wx strong{display:block;font:700 46px/1 var(--d);margin-top:6px;white-space:nowrap}.wx strong span{color:var(--mute);font-weight:700}.wx b{font:700 22px/1.2 var(--d)}.wx p{font-size:15px;color:var(--mute);margin-top:4px}
@@ -310,7 +325,7 @@ footer{padding-top:64px;font-size:13px;color:var(--mute);max-width:52em}
 @media(max-width:600px){
  h2{font-size:27px}.wx{grid-template-columns:1fr 1fr;gap:28px 20px}
  .cal{gap:3px}.cd{min-height:98px;padding:6px 4px;border-radius:10px;font-size:11px}.cd .dd{font-size:21px}
- .dh2{padding:20px 20px 88px}.dbody{padding:24px 18px 20px}
+ .dh2{padding:20px 20px 146px}.dbody{padding:24px 18px 20px}
  .it{grid-template-columns:52px 1fr;gap:0 32px}.it time{font-size:22px}.it::before{left:58px}.it::after{left:66px}
  html[lang="en"] .tabs button{font-size:11px}
 }
@@ -395,6 +410,7 @@ html.theme-anim *{transition:background-color .3s,color .3s,border-color .3s,fil
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="trip-map.js?v=6"></script>
 <script src="trip-leaflet.js?v=10"></script>
+<script src="skyline.js?v=1"></script>
 <script src="en.js?v=40"></script>
 <script>
 const PLANS={
@@ -573,12 +589,7 @@ const TODO=[["出發前一個月",[["esta","辦好 ESTA","出發前 72 小時以
 const $=id=>document.getElementById(id);
 const HOL={"2/28":"和平紀念日","3/1":"和平紀念日補假"};
 let cur=null,tab="ov",day=1;
-const cols=Array.from({length:10},(_,i)=>`M${10+i*8} 84h4v20h-4z`).join("");
-const SKY={
-chi:"M0 110V78h18V62h20v48zM46 110 53 30h24l7 80zM58 30V8h2v22zM70 30V8h2v22zM88 110V56h18v54zM110 110V34h18v76zM133 110V54h10V34h7V20h20v14h7v20h10v56zM154 20V0h2v20zM164 20V0h2v20zM192 110V58l20-16v68zM217 110V48q0-5 9.500-5t9.500 5v62zM240 110V48q0-5 9.500-5t9.500 5v62zM264 110V68h16V52h18v58zM302 110V76h18v34z",
-phi:"M0 92h48v5H0zM20 110V44h4v66zM32 110V44h4v66zM20 54h16v4H20zM0 74Q14 70 22 44l2 1Q16 74 0 78zM34 44q6 34 22 46l-2 3Q38 80 32 45zM60 110V72h14V60h12v50zM92 110V28h22v82zM120 110V38h11V14h4v96zM150 110V52l6-7v-7l9-20V2h2v16l9 20v7l6 7v58zM188 110V58l14-22 14 22v52zM224 110V84h22V60h4V48q9-16 18 0v12h4v24h22v26zM258 40V28h3v12zM300 110V70h20v40z",
-was:"M14 68h62v8H14zM6 76h78v8H6zM4 104h84v6H4z"+cols+"M96 110q-2-14 10-14 4-8 12-3 10-2 10 17zM147 110l4-88 5-10 5 10 4 88zM176 110q0-15 11-14 6-8 13 0 9 1 8 14zM206 110V90h106v20zM232 90V78h54v12zM241 78V67h36v11zM243 67q0-26 16-28 16 2 16 28zM256 39v-8h6v8zM258 31v-9h2v9z"};
-const sky=c=>`<svg class="sky" viewBox="0 0 320 110" aria-hidden="true"><path fill="currentColor" d="${SKY[c]}"/></svg>`;
+const sky=window.SKYLINE;
 function dayHtml(P,x){
  const g=P.tickets.find(t=>t.d===x.d);
  return `<div class="dh2">${sky(x.c)}<div class="dn"><b>${x.d}</b><span>週${x.w}</span><span>${P.C[x.c]}</span></div><div class="dt"><h3>${x.t}</h3><p>${x.m}</p></div></div>
