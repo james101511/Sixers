@@ -21,26 +21,22 @@ const text=(c,x,y,s)=>`<text class="${c}" x="${n1(x)}" y="${n1(y)}">${s}</text>`
 
 /* 標準 NBA 球場，單位是呎：94×50，禁區 16×19，三分線 22／23.75，籃框中心離底線 5.25 */
 const U=1.68;
-function court(id){
+function court(){
  const X=v=>(CX+v*U).toFixed(2),Y=v=>(CY+v*U).toFixed(2),R=v=>(v*U).toFixed(2);
  const box=(c,x,y,w,h,e="")=>`<rect class="${c}" x="${X(x)}" y="${Y(y)}" width="${R(w)}" height="${R(h)}"${e}/>`;
- let s=box("apron "+id,-50.5,-28.5,101,57,' rx="2.4"')+box("wood",-47,-25,94,50);
- // 木地板：長短交錯的三種色調
- const tone=["","",""];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- for(let y=-25;y<25;y+=1.25)for(let x=-47;x<47;){const w=Math.min(5+rnd()*9,47-x),k=Math.floor(rnd()*4);if(k<3)tone[k]+=`M${X(x)} ${Y(y)}h${R(w)}v${R(1.25)}h-${R(w)}z`;x+=w}
- tone.forEach((d,k)=>s+=path("plank p"+k,d));
+ let s=box("apron",-50.5,-28.5,101,57,' rx="2.4"')+box("wood",-47,-25,94,50);
  let wood=`M${X(-47)} ${Y(-25)}H${X(47)}V${Y(25)}H${X(-47)}ZM${X(0)} ${Y(-25)}V${Y(25)}`,wh="",dash="",blk="",hoop="";
  const ex=5.25+Math.sqrt(23.75**2-22**2);
  for(const k of[-1,1]){const x=v=>X(k*(47-v)),sw=k<0?1:0,A=(q,x1,y1)=>`A${R(q)} ${R(q)} 0 0 ${sw} ${x(x1)} ${Y(y1)}`;
   const three=`M${x(0)} ${Y(-22)}H${x(ex)}${A(23.75,ex,22)}H${x(0)}`;
-  s+=path("inside",three+"Z")+path("paint "+id,`M${x(0)} ${Y(-8)}H${x(19)}V${Y(8)}H${x(0)}Z`);
+  s+=path("inside",three+"Z")+path("paint",`M${x(0)} ${Y(-8)}H${x(19)}V${Y(8)}H${x(0)}Z`);
   wood+=three+`M${x(19)} ${Y(-6)}${A(6,19,6)}`;
   for(const q of[-1,1])wood+=`M${x(28)} ${Y(25*q)}V${Y(22*q)}`;
   wh+=`M${x(0)} ${Y(-8)}H${x(19)}V${Y(8)}H${x(0)}M${x(4)} ${Y(-4)}H${x(5.25)}${A(4,5.25,4)}H${x(4)}`;
   dash+=`M${x(19)} ${Y(-6)}A${R(6)} ${R(6)} 0 0 ${1-sw} ${x(19)} ${Y(6)}`;
   for(const q of[-1,1])for(const m of[7.5,11,14,17])blk+=`M${x(m)} ${Y(8*q)}V${Y(8.9*q)}`;
   hoop+=`<path class="arm" d="M${x(-1.6)} ${CY}H${x(4)}"/><path class="board" d="M${x(4)} ${Y(-3)}V${Y(3)}"/><path class="neck" d="M${x(4)} ${CY}H${x(4.5)}"/><circle class="rim" cx="${x(5.25)}" cy="${CY}" r="${R(.8)}"/>`}
- return s+path("lw "+id,wood)+path("lw "+id,blk)+path("lp",wh)+path("lp dash",dash)+`<circle class="lw ${id} mid" cx="${CX}" cy="${CY}" r="${R(6)}"/><circle class="lw ${id}" cx="${CX}" cy="${CY}" r="${R(2)}"/>`+hoop}
+ return s+path("lw",wood)+path("lw",blk)+path("lp",wh)+path("lp dash",dash)+`<circle class="lw mid" cx="${CX}" cy="${CY}" r="${R(6)}"/><circle class="lw" cx="${CX}" cy="${CY}" r="${R(2)}"/>`+hoop}
 
 /* 人物：每段肢體是兩端粗細不同的圓角形，疊起來就有身形。座標以身高 100 為準，腳底 y=0，面向右 */
 const limb=(a,ra,b,rb)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,t=Math.atan2(dy,dx),q=Math.acos((ra-rb)/d),f=v=>v.toFixed(2);
@@ -59,10 +55,9 @@ function figure(pose,kit,x,y,h,flip){
  const torso=L2(p.sh,8.2,mid(p.sh,p.hip,.72),6.6)+L2(mid(p.sh,p.hip,.6),6.6,p.hip,7.4);
  const g=(c,d)=>`<path class="${c}" d="${d}"/>`;
  return`<g class="man ${kit}" transform="translate(${n1(x)} ${n1(y)}) scale(${(flip?-k:k).toFixed(4)} ${k.toFixed(4)})">`
-  +g("sk far",arm(p.aF)+leg(p.lF))+g("so",shoe(p.lF))+g("kt far",shorts(p.lF))
-  +g("sk",L2(p.neck,3.2,mid(p.neck,p.head,.6),3.2)+leg(p.lN))+g("so",shoe(p.lN))+g("kt",shorts(p.lN)+torso)
-  +`<ellipse class="sk" cx="${p.head[0]}" cy="${-p.head[1]}" rx="5.6" ry="7"/>`+g("hr",`M${p.head[0]-5.9} ${-p.head[1]+1}a5.9 7.6 0 0 1 10.8-4.6c-3 .2-5 1-6 2.6c-.6 1.2-1.2 2.4-2 3.6z`)
-  +(kit==="fan"?g("kt",L2(p.aN[0],4.6,p.aN[1],3.6)+L2(p.aN[1],3.6,p.aN[2],2.6)):"")+(kit==="fan"?"":g("sk",arm(p.aN)))
+  +g("far",arm(p.aF)+leg(p.lF)+shoe(p.lF)+shorts(p.lF))
+  +g("near",L2(p.neck,3.2,mid(p.neck,p.head,.6),3.2)+leg(p.lN)+shoe(p.lN)+shorts(p.lN)+torso+arm(p.aN))
+  +`<ellipse class="near" cx="${p.head[0]}" cy="${-p.head[1]}" rx="5.6" ry="7"/>`
   +(p.ball?`<circle class="ball" cx="${p.ball[0]}" cy="${-p.ball[1]}" r="6.4"/>`:"")+`</g>`}
 /* 坐著的觀眾，側面朝左；x,y 是那一階的左緣和踏面 */
 const sit=(x,y,k=1)=>{const a=(u,v)=>`${(x+u*k).toFixed(2)} ${(y+v*k).toFixed(2)}`;
@@ -94,7 +89,7 @@ function plan(a,hl,row){
  if(!uc){let b="",r="";[rng(-3.5,3.5),rng(8.5,15.5)].forEach(([x,y])=>{const w=(y-x)/7;for(let i=0;i<7;i++){b+=sec(x+w*i+.0014,x+w*(i+1)-.0014,...club);r+=seats(x+w*i+.0026,x+w*(i+1)-.0026,...club,5)}});s+=path("bed tc",b)+path("row tc",r);
   if(hl==="CB3"){const[x,y]=rng(1.5,2.5);me=path("bed us",sec(x+.0014,y-.0014,...club))+path("row us",seats(x+.0026,y-.0026,...club,5));dot=P(th(cen(2)),...mix(...club,.6))}}
  if(!dot)dot=P(th(cen(kIn)),...mix(A,B,(row-.5)/R));
- s+=court(uc?"chi":"phi")+me;
+ s+=court()+me;
  // 視線到中圈，和我們的位置
  const sk=6*U/Math.hypot(dot[0]-CX,dot[1]-CY);
  s+=path("sight",`M${n1(dot[0])} ${n1(dot[1])}L${n1(CX+(dot[0]-CX)*sk)} ${n1(CY+(dot[1]-CY)*sk)}`)+lab+`<circle class="halo" cx="${n1(dot[0])}" cy="${n1(dot[1])}" r="8"/><circle class="dot" cx="${n1(dot[0])}" cy="${n1(dot[1])}" r="4.4"/>`;
@@ -131,7 +126,7 @@ function side(row){
   +path("hnet",`M12.8 128.5l1.7 8M16.2 128.5l-1.7 8M16.2 128.5l1.8 8M19.8 128.5l-1.8 8M19.8 128.5l1.7 8M23.2 128.5l-1.7 8M13.6 132.5h8.8`)+path("hrim","M12.4 128.2H23.6")
   +`<rect class="wood" x="-4" y="${G}" width="86" height="4"/>`+path("lines2",`M-4 ${G}H82`)
   +`<ellipse class="shade" cx="65" cy="${G+.4}" rx="8" ry="1"/><ellipse class="shade" cx="41" cy="${G+.4}" rx="9" ry="1"/>`
-  +figure("guard","net",41,G,34)+figure("shoot","bull",66,G-3.5,34,1)+text("lv",38,G+17,t_("球場"));
+  +figure("guard","def",41,G,34)+figure("shoot","att",66,G-3.5,34,1)+text("lv",38,G+17,t_("球場"));
  // 我們
  s+=path("sight",`M${n1(sx-1)} ${n1(sy-7)}L76 ${G-22}`)+path("medeck",`M${n1(sx-2.6)} ${n1(sy)}h6`)+path("fan me",sit(sx-3.2,sy,1.25));
  const lab=`${t_("我們")} Row ${row}`;
