@@ -1,5 +1,13 @@
 /* English translations. Keys are the exact Chinese strings used on the page. */
 window.EN={
+"先在芝加哥看公牛，再到費城看兩場七六人，最後在華盛頓住一晚回家。": "The Bulls in Chicago, two 76ers games in Philadelphia, then a night in Washington before flying home.",
+"不租車": "No rental car",
+"班機緩衝": "Flight buffer",
+"天氣風險": "Weather risk",
+"2/27 公牛主場": "2/27 at the Bulls",
+"2/28 早班機": "2/28 early flight",
+"改票": "Rebooking",
+"回程 BR03": "Return on BR03",
 "路線地圖": "Route map",
 "客隊": "Away",
 "主隊": "Home",
