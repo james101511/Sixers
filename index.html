@@ -138,7 +138,37 @@ html[lang="en"] .face h3{font-size:44px}
 .spot div{flex:none}.spot small{display:block;font-size:13px;color:var(--mute)}
 .spot b{font:700 34px/1 var(--d);white-space:nowrap}
 .spot div:last-child{margin-left:auto;text-align:right}.spot div:last-child b{font-size:26px;line-height:34px}
-.seat{margin-top:12px}.seat svg{width:100%;height:auto;display:block}
+.seat{margin-top:16px;--t:var(--accent)}
+.seat svg{width:calc(100% + 16px);margin:0 -8px;height:auto;display:block;overflow:visible}.seat .side{margin-top:20px}
+.seat text{font:600 12px var(--f);fill:var(--ink);text-anchor:middle}
+.seat .num{paint-order:stroke;stroke:var(--card);stroke-width:3.4;stroke-linejoin:round;font-size:11.5px}
+.seat .num.us{fill:#fff;stroke:none;font-weight:700;font-size:13px}
+.seat .lg{text-anchor:start;font-weight:500;font-size:14px;fill:var(--mute)}.seat .lv{font-weight:500;font-size:13px;fill:var(--mute)}
+.seat .shell{fill:color-mix(in srgb,var(--ink) 3%,var(--card));stroke:var(--bord);stroke-width:1}
+.seat .slab{fill:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.seat .t1{--s:46%}.seat .tc{--s:62%}.seat .t2{--s:33%}.seat .t3{--s:22%}
+.seat .bed{fill:color-mix(in srgb,var(--t) calc(var(--s,0%)*.42),var(--card))}
+.seat .row{fill:none;stroke:color-mix(in srgb,var(--t) var(--s,0%),var(--card));stroke-width:1.35;stroke-dasharray:1.5 .55}
+.seat .key{fill:color-mix(in srgb,var(--t) var(--s),var(--card))}
+.seat .suite{fill:color-mix(in srgb,var(--t) 26%,var(--card));stroke:color-mix(in srgb,var(--t) 40%,var(--card));stroke-width:.4}
+.seat .bed.us{fill:color-mix(in srgb,var(--hl) 62%,var(--card))}.seat .row.us{stroke:var(--hl)}
+.seat .row.mine{stroke:#fff;stroke-width:1.9;stroke-dasharray:none}
+.seat .halo{fill:var(--hl);fill-opacity:.2}.seat .dot{fill:var(--hl);stroke:#fff;stroke-width:1.8}
+.seat .sight{fill:none;stroke:var(--hl);stroke-width:1;stroke-dasharray:3 2.6;stroke-opacity:.8}
+.seat .tagbg{fill:var(--hl)}.seat .lead{stroke:var(--hl);stroke-width:1.2}
+.seat .floor{fill:color-mix(in srgb,var(--ink) 9%,var(--card))}
+.seat .wood{fill:#e6c79c}.seat .plank{fill:none;stroke:#b98d55;stroke-opacity:.28;stroke-width:.4}
+.seat .apron.chi,.seat .paint.chi{fill:var(--chi)}.seat .apron.phi,.seat .paint.phi{fill:var(--phi)}
+.seat .lines{fill:none;stroke:#fff;stroke-width:.85}.seat .mid-c{stroke:#fff;stroke-width:.85}.seat .mid-c.chi{fill:var(--chi)}.seat .mid-c.phi{fill:var(--phi)}
+.seat .board{stroke:#2b2f38;stroke-width:1.1}.seat .rim{fill:none;stroke:#e0702f;stroke-width:.9}
+.seat .roof{fill:none;stroke:color-mix(in srgb,var(--ink) 38%,var(--card));stroke-width:1.6;stroke-linejoin:round}.seat .truss,.seat .col{fill:none;stroke:color-mix(in srgb,var(--ink) 16%,var(--card));stroke-width:.8}.seat .col{stroke-width:3}
+.seat .room{fill:color-mix(in srgb,var(--ink) 4%,var(--card))}.seat .slabl{fill:none;stroke:color-mix(in srgb,var(--ink) 22%,var(--card));stroke-width:2}.seat .door{fill:color-mix(in srgb,var(--ink) 11%,var(--card))}
+.seat .deck{fill:color-mix(in srgb,var(--t) calc(var(--s)*.5),var(--card));stroke:color-mix(in srgb,var(--t) 50%,var(--card));stroke-width:.6}
+.seat .chair{fill:none;stroke:color-mix(in srgb,var(--t) 72%,var(--card));stroke-width:.7}
+.seat .body{stroke:color-mix(in srgb,var(--ink) 34%,var(--card));stroke-width:2.2;stroke-linecap:round}.seat .head{stroke:color-mix(in srgb,var(--ink) 46%,var(--card));stroke-width:2.3;stroke-linecap:round}
+.seat .medeck{stroke:var(--hl);stroke-width:1.6}.seat .chair.me,.seat .body.me,.seat .head.me{stroke:var(--hl)}.seat .body.me{stroke-width:2.8}.seat .head.me{stroke-width:3.4}
+.seat .board2{fill:#232a38}.seat .screen{fill:#7ea3da}.seat .screenl{stroke:#e0ab6f;stroke-width:1.4;stroke-dasharray:3 2}
+.seat .lines2{stroke:#b98d55;stroke-width:.8}.seat .player{fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.seat .phead{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.seat .ball{fill:#d9763a}
 .seatcap{display:block;font-size:13px;line-height:1.55;color:var(--mute);margin-top:10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:13px;font-weight:500;padding:3px 11px;border-radius:99px;background:var(--soft);color:var(--ink)}
@@ -413,6 +443,7 @@ html.theme-anim *{transition:background-color .3s,color .3s,border-color .3s,fil
 <script src="trip-map.js?v=6"></script>
 <script src="trip-leaflet.js?v=10"></script>
 <script src="skyline.js?v=1"></script>
+<script src="arena.js?v=1"></script>
 <script src="en.js?v=42"></script>
 <script>
 const PLANS={
@@ -508,44 +539,7 @@ function tr(s){
  return s.slice(0,s.length-s.trimStart().length)+EN[k]+s.slice(s.trimEnd().length);
 }
 window.TR=tr;
-function seatSvg(a,hl){
- const cx=210,cy=130,TAU=Math.PI*2;
- const P=(t,ra,rb)=>{const c=Math.cos(t),s=Math.sin(t);return[cx+ra*Math.sign(c)*Math.sqrt(Math.abs(c)),cy+rb*Math.sign(s)*Math.sqrt(Math.abs(s))]};
- const M=1440,T=[],L=[0];for(let i=0;i<=M;i++)T.push(i/M*TAU);
- for(let i=1;i<=M;i++){const p=P(T[i-1],132,82),q=P(T[i],132,82);L.push(L[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]))}
- const tot=L[M],th=f=>{f=((f%1)+1)%1*tot;let lo=0,hi=M;while(hi-lo>1){const m=(lo+hi)>>1;if(L[m]<f)lo=m;else hi=m}return T[lo]+(T[hi]-T[lo])*(f-L[lo])/(L[hi]-L[lo]||1)};
- const fr=deg=>{const t=((deg%360)+360)%360/360*TAU;return L[Math.round(t/TAU*M)]/tot};
- const sec=(fa,fb,ia,ib,oa,ob)=>{let t0=th(fa),t1=th(fb);if(t1<t0)t1+=TAU;const N=Math.max(6,Math.ceil((t1-t0)/0.03));const p=[];for(let i=0;i<=N;i++)p.push(P(t0+(t1-t0)*i/N,oa,ob));for(let i=N;i>=0;i--)p.push(P(t0+(t1-t0)*i/N,ia,ib));return"M"+p.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L")+"Z"};
- const red="var(--hl)",soft="var(--soft)",line="var(--bord)",mute="var(--mute)";
- const uc=a==="uc",n=uc?22:24,f0=fr(uc?270:90),dir=uc?1:-1,off=uc?.5:0,g=.12/n;
- const cen=k=>f0+dir*(k+off)/n,rng=(k0,k1)=>{const x=cen(k0),y=cen(k1);return dir>0?[x,y]:[y,x]};
- let s=uc?"":`<path d="${sec(0,.99999,184,118,205,126)}" fill="${soft}" opacity=".6" stroke="${line}"/>`;
- if(!uc){[rng(-3.5,3.5),rng(8.5,15.5)].forEach(([x,y])=>{s+=`<path d="${sec(x,y,169,108,178,114)}" fill="${soft}" stroke="${line}"/>`});
-  if(hl==="CB3"){const[x,y]=rng(1.55,2.45);s+=`<path d="${sec(x,y,168,107,179,115)}" fill="${red}"/>`;const q=P(th(cen(2)),192,124);s+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" fill="${red}" font-size="11" font-weight="700" text-anchor="middle">C3</text>`}}
- for(let k=0;k<n;k++){const id=String(101+k),on=id===hl,[x,y]=rng(k-.5,k+.5);
-  s+=`<path d="${sec(x+g,y-g,100,58,165,104)}" fill="${on?red:soft}" stroke="${on?red:line}"/>`;
-  const q=P(th(cen(k)),133,82);s+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+3).toFixed(1)}" fill="${on?"#fff":mute}" font-size="${on?10:8.5}" font-weight="${on?700:400}" text-anchor="middle">${id}</text>`}
- if(uc){const ring=(n2,ia,ib,oa,ob,op)=>{let d="";for(let k=0;k<n2;k++){const x=f0+k/n2+g*.6,y=f0+(k+1)/n2-g*.6;d+=sec(x,y,ia,ib,oa,ob)}return`<path d="${d}" fill="${soft}" opacity="${op}" stroke="${line}" stroke-width=".7"/>`};
-  s+=ring(34,175,112,192,124,1)+ring(34,201,130,237,147,.8);
-  const lg=[[tr("下層")+" 101–122",1],[tr("二樓")+" 201–234",1],[tr("三樓")+" 301–334",.8]];
-  lg.forEach(([t,o],i)=>{const x=34+i*140;s+=`<rect x="${x}" y="298" width="12" height="9" rx="2" fill="${soft}" opacity="${o}" stroke="${line}"/><text x="${x+17}" y="306" fill="${mute}" font-size="9.5">${t}</text>`})}
- s+=`<rect x="${cx-70}" y="${cy-38}" width="140" height="76" rx="3" fill="#d9a35f" opacity=".45" stroke="${mute}" stroke-width=".8"/><line x1="${cx}" y1="${cy-38}" x2="${cx}" y2="${cy+38}" stroke="${mute}" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="${mute}" stroke-width=".8"/><rect x="${cx-70}" y="${cy-12}" width="24" height="24" fill="none" stroke="${mute}" stroke-width=".8"/><rect x="${cx+46}" y="${cy-12}" width="24" height="24" fill="none" stroke="${mute}" stroke-width=".8"/>`;
- return`<svg viewBox="${uc?"-30 -20 480 336":"0 0 420 260"}" role="img" aria-label="${uc?"United Center":"Xfinity Mobile Arena"} ${hl}">${s}</svg>`+(uc?sideSvg(10):"");
-}
-function sideSvg(row){
- const red="var(--hl)",soft="var(--soft)",line="var(--bord)",mute="var(--mute)",G=160,dx=6;
- const lv=[[24,19,2.2,1,tr("下層・約 19 排")],[146,8,3,1,tr("二樓・8 排")],[202,17,3,.8,tr("三樓・約 17 排")]];
- let s="",rx=0,ry=0,lb="";
- lv.forEach(([x0,n,dy,op,name],li)=>{const y0=li===0?G:lv[li-1].yEnd-(li===1?14:10);lv[li].yEnd=y0-n*dy;
-  let d=`M${x0},${G}L${x0},${y0}`;for(let i=0;i<n;i++)d+=`L${x0+i*dx},${y0-(i+1)*dy}L${x0+(i+1)*dx},${y0-(i+1)*dy}`;d+=`L${x0+n*dx},${G}Z`;
-  s+=`<path d="${d}" fill="${soft}" opacity="${op}" stroke="${mute}" stroke-opacity=".5" stroke-width=".7"/>`;
-  lb+=`<text x="${x0+n*dx/2}" y="${G+13}" fill="${mute}" font-size="9" text-anchor="middle">${name}</text>`;
-  if(li===0){rx=x0+(row-1)*dx;ry=y0-row*dy}});
- s+=`<rect x="${rx}" y="${ry-1.5}" width="${dx}" height="4" fill="${red}"/><circle cx="${rx+dx/2}" cy="${ry-9}" r="4" fill="${red}"/><path d="M${rx+dx/2-3},${ry-6}L${rx+dx/2},${ry-1}L${rx+dx/2+3},${ry-6}Z" fill="${red}"/><text x="${rx+dx/2}" y="${ry-18}" fill="${red}" font-size="10" font-weight="700" text-anchor="middle">${tr("我們")} Row ${row}</text>`;
- s+=`<rect x="0" y="${G}" width="24" height="3" fill="#d9a35f" opacity=".7"/><text x="12" y="${G+13}" fill="${mute}" font-size="9" text-anchor="middle">${tr("球場")}</text>`;
- return`<svg viewBox="0 0 330 178" role="img" aria-label="${tr("側面剖面圖")}" style="margin-top:6px">${s}${lb}</svg>`;
-}
-function drawSeats(root){root.querySelectorAll(".seat[data-a]").forEach(el=>{el.innerHTML=seatSvg(el.dataset.a,el.dataset.s)})}
+function drawSeats(root){root.querySelectorAll(".seat[data-a]").forEach(el=>{el.innerHTML=ARENA(el.dataset.a,el.dataset.s,+el.dataset.r)})}
 function trDom(root){
  if(LANG!=="en"||!root)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;
@@ -615,7 +609,7 @@ const TEAM={"籃網":1610612751,"公牛":1610612741,"黃蜂":1610612766,"七六�
 const logo=n=>`<i class="logo"><img src="https://cdn.nba.com/logos/nba/${TEAM[n]}/global/L/logo.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></i>`;
 const ticketHtml=t=>`<article class="tk"><div class="face" style="--a:${t.a[1]};--h:${t.h[1]}"><div class="day"><span>${t.d}</span><span>${t.w}</span></div><h3><span>${logo(t.a[0])}<small>客隊</small><b>${t.a[0]}</b></span><span>${logo(t.h[0])}<small>主隊</small><b>${t.h[0]}</b></span></h3></div><div class="tear"></div>
 <div class="stub"><p class="tip">${t.t}</p><p>${t.n}</p><div class="spot"><div><small>區</small><b>${t.sec}</b></div><div><small>排</small><b>${t.row}</b></div>${t.seat?`<div><small>座位</small><b>${t.seat}</b></div>`:""}<div><small>每人</small><b>${t.p}</b></div></div>
-<div class="tags"><span class="tag got">已購票</span><span class="tag">${t.tag}</span></div><div class="seat" data-a="${t.ar}" data-s="${t.s}"></div><small class="seatcap">${t.cap}</small></div></article>`;
+<div class="tags"><span class="tag got">已購票</span><span class="tag">${t.tag}</span></div><div class="seat" data-a="${t.ar}" data-s="${t.s}" data-r="${t.row}"></div><small class="seatcap">${t.cap}</small></div></article>`;
 const passHtml=f=>`<article class="pass"><div class="ph" style="--pc:${f.c}"><span>${f.k}</span><span>${f.a}</span></div>
 <div class="pr"><div><b>${f.f[0]}</b><span>${f.f[1]}</span></div><div class="way ${f.m}" style="--lc:var(--${f.m})"><i>${ICON[f.m]}</i>${f.u}</div><div><b>${f.t[0]}</b><span>${f.t[1]}</span></div></div><div class="tear"></div>
 <div class="pt2">${[f.f,f.t].map(s=>`<div><b>${s[2]}</b><small>${s[3]} <span>${s[4]}</span></small></div>`).join("")}</div><p>${f.n}</p></article>`;
