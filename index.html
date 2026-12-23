@@ -252,7 +252,8 @@ a.cd.game{background:var(--c);color:#fff}
 .sch .sky{position:absolute;left:0;bottom:-1px;width:100%;height:auto;color:rgba(0,0,0,.26)}
 .sc>p{font-size:15px;line-height:1.65;padding:16px 20px 20px}
 .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:28px}
-.wx div{border-top:4px solid var(--c);padding-top:12px}.wx strong{display:block;font:900 46px/1 var(--d);margin-top:6px;white-space:nowrap}.wx strong span{color:var(--mute);font-weight:700}.wx b{font:900 22px/1.2 var(--d)}.wx p{font-size:15px;color:var(--mute);margin-top:4px}
+.wx div{border-top:4px solid var(--c);padding-top:12px}.wx strong{display:block;font:900 46px/1 var(--d);margin-top:6px;white-space:nowrap}.wx strong span{color:var(--mute);font-weight:700}.wx.pay{margin-bottom:26px}.wx.pay strong{font-size:40px}
+.wx b{font:900 22px/1.2 var(--d)}.wx p{font-size:15px;color:var(--mute);margin-top:4px}
 .box ul{list-style:none;padding:0}
 .box li{padding:18px 0;border-top:1px solid var(--line);max-width:58em}
 .box li:first-child{border-top:0;padding-top:0}
@@ -302,7 +303,7 @@ footer{padding-top:64px;font-size:13px;color:var(--mute);max-width:52em}
 .tabs button.on{color:var(--ink);font-weight:700}
 .tabs button.on svg{background:var(--court);color:#fff}
 @media(max-width:600px){
- h2{font-size:27px}.wx{grid-template-columns:1fr 1fr;gap:28px 20px}
+ h2{font-size:27px}.wx{grid-template-columns:1fr 1fr;gap:28px 20px}.pay div:last-child{grid-column:1/-1}
  .cal{gap:3px}.cd{min-height:98px;padding:6px 4px;border-radius:10px;font-size:11px}.cd .dd{font-size:21px}
  .dh2{padding:20px 20px 88px}.dbody{padding:24px 18px 20px}
  .it{grid-template-columns:52px 1fr;gap:0 32px}.it time{font-size:22px}.it::before{left:58px}.it::after{left:66px}
@@ -389,7 +390,7 @@ html.theme-anim *{transition:background-color .3s,color .3s,border-color .3s,fil
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="trip-map.js?v=6"></script>
 <script src="trip-leaflet.js?v=10"></script>
-<script src="en.js?v=40"></script>
+<script src="en.js?v=42"></script>
 <script>
 const PLANS={
 c:{title:"美東七六人追球之旅 芝加哥・費城版 2027.02.25–03.08",play:[["chi","2/25–2/28",3],["fly","2h05"],["phi","2/28–3/5",5],["train","1h57"],["was","3/5–3/6",1]],
@@ -402,11 +403,11 @@ flights:[{"k":"去程","a":"長榮 BR056","c":"#00664a","m":"fly","f":["TPE","�
 {"k":"火車","a":"Amtrak 185","c":"#00557f","m":"train","f":["PHL","30th Street","10:55","3/5","週五"],"t":["WAS","Union Station","12:52","3/5","週五"],"u":"1h57","n":"2 位旅客；朋友同時間搭 Keystone 646 去紐約"},
 {"k":"回程","a":"長榮 BR03","c":"#00664a","m":"fly","f":["IAD","華盛頓杜勒斯","23:55","3/6","週六"],"t":["TPE","桃園第二航廈","06:05","3/8","週一"],"u":"17h10","n":""},
 {"k":"朋友提早回程","a":"長榮 BR031","c":"#4b5563","m":"fly","f":["JFK","紐約第 1 航廈","00:05","3/6","週六"],"t":["TPE","桃園第二航廈","06:20","3/7","週日"],"u":"17h15","n":"已改票，經濟艙 S 艙；3/5 白天從費城搭 Amtrak 到紐約，晚上去機場，所以 3/5 深夜就要上飛機"}],
-transport:"<h2>城市間交通（全程不租車）</h2>\n<div class=\"box\"><ul>\n<li><b>2/28 芝加哥 → 費城</b>：搭飛機，ORD → PHL 直飛約 2 小時 5 分，時差 +1 小時（費城比芝加哥快）。機場線（SEPTA）到 Center City 約 25–30 分鐘。</li>\n<li><b>3/5 費城 → 華盛頓</b>：搭 Amtrak Northeast Regional 185 次，10:55 從 30th Street 站出發，12:52 抵達 Union Station，約 2 小時，2 位旅客（朋友已退票）。</li>\n<li><b>朋友 3/5 費城 → 紐約</b>：跟我們一起到 30th Street 站，搭 10:55 的 Keystone 646 往北到紐約 Penn Station（12:19 抵達，約 1 小時 24 分）；晚上再搭 LIRR 加 AirTrain 去 JFK，約 1 小時。他的回程改成 3/6 00:05 紐約 JFK 的 BR031，不跟我們去華盛頓。</li>\n<li><b>不租車</b>全程不租車，避開冬季開車的風險。芝加哥、費城、華盛頓都用地鐵與叫車，不用停車費。</li>\n<li><b>班機緩衝</b>2/28 到 3/3 第一場費城球賽之間有 3 天緩衝，萬一 2/28 的班機取消，還來得及改飛。</li>\n<li><b>天氣風險</b>2 月底東北部有暴風雪風險，航班與火車都可能延誤，出發前看天氣預報，行程保留彈性。</li>\n</ul></div>\n\n<h2>出發前確認</h2>\n<div class=\"box warn\"><ul>\n<li><b>球場規定</b>進場用手機出示票。球場禁帶大背包，行李記得先放住處。</li>\n<li><b>2/27 公牛主場</b>2/27 公牛主場開賽是芝加哥時間晚上 7:00（美東 8:00），United Center 在市區西邊，賽後人多，先查好回程的公車、地鐵或叫車。</li>\n<li><b>回程 BR03</b>回程 BR03 是 3/6 23:55 起飛，所以 3/5 要在華盛頓住一晚，3/6 退房後白天逛景點，傍晚前往機場。</li>\n<li><b>改票</b>長榮華盛頓航線每週只飛四班，改票空間比較小。</li>\n<li><b>朋友提早回程</b>朋友的回程改成 3/6 00:05 從紐約 JFK 起飛（3/5 深夜），3/5 在 30th Street 站跟我們分開，不住華盛頓。</li>\n</ul></div>\n\n",
+transport:"<h2>城市間交通（全程不租車）</h2>\n<div class=\"box\"><ul>\n<li><b>2/28 芝加哥 → 費城</b>：搭飛機，ORD → PHL 直飛約 2 小時 5 分，時差 +1 小時（費城比芝加哥快）。機場線（SEPTA）到 Center City 約 25–30 分鐘。</li>\n<li><b>3/5 費城 → 華盛頓</b>：搭 Amtrak Northeast Regional 185 次，10:55 從 30th Street 站出發，12:52 抵達 Union Station，約 2 小時，2 位旅客（朋友已退票）。</li>\n<li><b>朋友 3/5 費城 → 紐約</b>：跟我們一起到 30th Street 站，搭 10:55 的 Keystone 646 往北到紐約 Penn Station（12:19 抵達，約 1 小時 24 分）；晚上再搭 LIRR 加 AirTrain 去 JFK，約 1 小時。他的回程改成 3/6 00:05 紐約 JFK 的 BR031，不跟我們去華盛頓。</li>\n<li><b>不租車</b>全程不租車，避開冬季開車的風險。芝加哥、費城、華盛頓都用地鐵與叫車，不用停車費。</li>\n<li><b>班機緩衝</b>2/28 到 3/3 第一場費城球賽之間有 3 天緩衝，萬一 2/28 的班機取消，還來得及改飛。</li>\n<li><b>天氣風險</b>2 月底東北部有暴風雪風險，航班與火車都可能延誤，出發前看天氣預報，行程保留彈性。</li>\n</ul></div>\n\n<h2>市區地鐵怎麼付</h2>\n<div class=\"wx pay\"><div style=\"--c:var(--chi)\"><b>芝加哥</b><strong>US$2.50</strong><p>CTA 單程。只刷進站；從機場進站是 US$5。</p></div><div style=\"--c:var(--phi)\"><b>費城</b><strong>US$2.90</strong><p>SEPTA 單程。只刷進站；去球場在 City Hall 換線不用再付。</p></div><div style=\"--c:var(--was)\"><b>華盛頓</b><strong>US$2.50</strong><p>Metro 週末最高票價，平日 US$2.25–6.75。進出站都要刷同一張卡。</p></div></div>\n<div class=\"box\"><ul>\n<li><b>直接刷 Apple Pay</b>三個城市都能用手機或感應信用卡進站，不用辦卡、不用儲值。每個人刷自己的手機。</li>\n<li><b>先設定快速交通卡</b>在 iPhone 的「設定 → 錢包與 Apple Pay → 快速交通卡」選一張 Visa 或 Mastercard，刷的時候不用解鎖。另外帶一張實體感應卡備用。</li>\n<li><b>不用買一日票</b>一天大多只搭來回。芝加哥一日票 US$5，搭兩趟剛好打平；費城 US$7.50，搭到三趟才划算。</li>\n<li><b>什麼時候叫車</b>有行李的時候叫車，公牛那場也叫車。進市區和去費城球場搭地鐵，可以避開塞車。</li>\n</ul></div>\n\n<h2>出發前確認</h2>\n<div class=\"box warn\"><ul>\n<li><b>球場規定</b>進場用手機出示票。球場禁帶大背包，行李記得先放住處。</li>\n<li><b>2/27 公牛主場</b>2/27 公牛主場開賽是芝加哥時間晚上 7:00（美東 8:00），United Center 在市區西邊，賽後人多，先查好回程的公車、地鐵或叫車。</li>\n<li><b>回程 BR03</b>回程 BR03 是 3/6 23:55 起飛，所以 3/5 要在華盛頓住一晚，3/6 退房後白天逛景點，傍晚前往機場。</li>\n<li><b>改票</b>長榮華盛頓航線每週只飛四班，改票空間比較小。</li>\n<li><b>朋友提早回程</b>朋友的回程改成 3/6 00:05 從紐約 JFK 起飛（3/5 深夜），3/5 在 30th Street 站跟我們分開，不住華盛頓。</li>\n</ul></div>\n\n",
 C:{chi:"芝加哥",phi:"費城",was:"華盛頓"},
 D:[
 {n:1,d:"2/25",w:"四",c:"chi",t:"抵達芝加哥",m:"TPE → ORD，晚上到，直接休息",s:"芝加哥 Logan Square（Airbnb）",i:[
-["19:35","抵達歐海爾機場","入境約 1 小時。3 個人加行李建議叫 Uber XL 到 Logan Square，約 25–30 分鐘；或搭藍線約 25 分鐘。"],
+["19:35","抵達歐海爾機場","入境約 1 小時。3 個人加行李建議叫 Uber XL 到 Logan Square，約 25–30 分鐘。藍線也會到，但 Logan Square 站在施工，有行李不建議。"],
 ["21:30","入住 Airbnb，簡單吃","Logan Square 晚上還有不少店開，找附近的吃一點就好。早點睡調時差。"]]},
 {n:2,d:"2/26",w:"五",c:"chi",t:"芝加哥市區慢慢逛",m:"睡飽再出門，藍線進市區約 20 分鐘",s:"芝加哥 Logan Square（Airbnb）",i:[
 ["10:30","早午餐：Lula Cafe","Logan Square 的老字號，走路就到，早午餐很有名。"],
@@ -414,26 +415,26 @@ D:[
 ["16:00","Garrett 爆米花，河畔散步","起司加焦糖的混合口味。天冷就逛室內，累了先回 Airbnb 休息。"],
 ["18:30","晚餐：芝加哥深盤披薩","Lou Malnati's（經典）或 Pequod's（焦糖化餅皮）。烤要 40 分鐘以上，先訂位或打電話預點。"]]},
 {n:3,d:"2/27",w:"六",c:"chi",g:1,t:"芝加哥｜籃網 @ 公牛",m:"白天輕鬆，傍晚去 West Loop 吃飯看球",s:"芝加哥 Logan Square（Airbnb）",i:[
-["10:30","早午餐，逛 Wicker Park","藍線一站就到，街上有咖啡店、唱片行、古著店，逛累就回去休息。"],
-["14:30","回 Airbnb 休息","晚上看球，下午留點體力。"],
-["17:00","晚餐：West Loop／Fulton Market","叫車約 15 分鐘。Time Out Market 美食廣場三個人各點各的最方便；想吃漢堡可排 Au Cheval。"],
+["10:30","早午餐，逛 Wicker Park","藍線三站到 Damen 站，街上有咖啡店、唱片行、古著店，逛累就回去休息。"],
+["14:30","回 Airbnb 休息，先收行李","晚上看球，下午留點體力。看完球大約 22:00 後才到家，明天 06:00 出門，行李現在就收好。"],
+["17:00","晚餐：West Loop／Fulton Market","叫車約 15 分鐘。這一帶餐廳很多，但週六又有球賽，要先訂位。Au Cheval 的漢堡很有名，不過不收訂位，賽前去排有風險。"],
 ["18:15","前往 United Center","從 Fulton Market 叫車約 10 分鐘。只能用手機票進場，先在 Bulls App 或 Ticketmaster 打開票。"],
-["19:00","NBA：籃網 @ 公牛 🏀","芝加哥時間 7:00 開賽，座位 121 區 Row 10。外面有麥可・喬丹雕像可以拍。賽後叫車回去，先把行李收好，明天搭早班機。"]]},
+["19:00","NBA：籃網 @ 公牛 🏀","芝加哥時間 7:00 開賽，座位 121 區 Row 10。外面有麥可・喬丹雕像可以拍。賽後叫車回去，早點睡，明天搭早班機。"]]},
 {n:4,d:"2/28",w:"日",c:"phi",t:"芝加哥 → 費城",m:"AA 2974 08:40 → 11:45，下午入住休息",s:"費城 Northern Liberties（Airbnb）",i:[
-["06:00","退房，前往 ORD","Logan Square 搭藍線或叫車到機場約 25 分鐘，航廈 3。"],
+["06:00","退房，前往 ORD","叫車到機場約 25 分鐘，航廈 3。Logan Square 站在施工，有行李不建議搭藍線。"],
 ["08:40","ORD → PHL（AA 2974）","直飛約 2 小時，費城時間 11:45 抵達（快芝加哥 1 小時）。"],
-["12:45","午餐：雷丁車站市場","叫車約 25 分鐘。必吃 DiNic's 烤豬肉三明治，甜點可吃 Beiler's 甜甜圈。行李先問房東能不能寄放，不行就用 Bounce。"],
+["12:45","放行李，附近吃午餐","叫車約 25 分鐘到 Northern Liberties。先問房東能不能提早放行李，不行就用 Bounce 寄放，再在附近找一間吃。"],
 ["15:00","入住 Airbnb，休息","早起又搭飛機，下午好好休息。"],
 ["18:30","晚餐：Fishtown","Airbnb 往北走路或叫車幾分鐘。Pizzeria Beddia 是費城最有名的披薩之一，建議先訂位。"]]},
 {n:5,d:"3/1",w:"一",c:"phi",t:"費城｜美術館與洛基階梯",m:"上午一個景點，晚上吃好一點",s:"費城 Northern Liberties（Airbnb）",i:[
 ["10:00","費城藝術博物館・洛基階梯","叫車約 10 分鐘。先跑階梯拍照，再進館約 2 小時。美術館週二、週三休館，所以排在今天。"],
 ["13:00","午餐：Fairmount 一帶","美術館附近找咖啡店或小館吃。"],
 ["14:30","回 Airbnb 休息","下午留白，想出門可以去 Fishtown 喝咖啡。"],
-["18:30","晚餐：Zahav（想吃好一點的話）","Old City 的以色列料理名店，費城最難訂的餐廳之一，要提早訂位；訂不到就在 Fishtown 隨意吃。"]]},
+["18:30","晚餐：Zahav（想吃好一點的話）","Old City 的以色列料理名店，費城最難訂的餐廳之一。套餐每人 US$90，四週前在 Resy 開放訂位；訂不到就在 Fishtown 隨意吃。"]]},
 {n:6,d:"3/2",w:"二",c:"phi",t:"費城｜獨立廳與老城區",m:"走路逛老城區，下午自由",s:"費城 Northern Liberties（Airbnb）",i:[
 ["10:00","獨立廳與自由鐘","從 Airbnb 走路約 20 分鐘。獨立廳要先上網預約時段票（免費，有手續費），自由鐘不用票。"],
 ["11:30","Elfreth's Alley","全美最古老的住宅街，順路逛 10 分鐘。"],
-["12:30","午餐：中國城","走路可到，想吃熱湯麵、點心換換口味的好時機。"],
+["12:30","午餐：雷丁車站市場","從老城區走路約 20 分鐘（估）。必吃 DiNic's 烤豬肉三明治，甜點可吃 Beiler's 甜甜圈。兩家週日都休息，所以排在今天。"],
 ["14:00","自由活動或休息","也是 2/28 班機延誤的緩衝日，不排行程。想多看可去美國革命博物館。"]]},
 {n:7,d:"3/3",w:"三",c:"phi",g:1,t:"費城｜黃蜂 @ 七六人",m:"中午吃起司牛肉堡，晚上 Club 區看球",s:"費城 Northern Liberties（Airbnb）",i:[
 ["11:30","午餐：起司牛肉堡","南費城 Pat's 與 Geno's 對面開，觀光必拍；想吃在地評價更高的可以去 Dalessandro's 或 John's Roast Pork（營業時間較短，先查）。"],
@@ -443,7 +444,7 @@ D:[
 {n:8,d:"3/4",w:"四",c:"phi",g:1,t:"費城｜湖人 @ 七六人",m:"上午一個景點，下午收行李，晚上看球",s:"費城 Northern Liberties（Airbnb）",i:[
 ["10:30","東州教養所 Eastern State Penitentiary","全美最有名的古蹟監獄，艾爾・卡彭待過，語音導覽約 2 小時。叫車約 10 分鐘。"],
 ["13:00","午餐，回 Airbnb 收行李","明天早上要搭火車，下午先把行李收好，順便休息。"],
-["17:00","前往球場，賽前晚餐","球場旁的 Xfinity Live! 有很多餐廳和酒吧，賽前氣氛很好。"],
+["17:00","前往球場，賽前晚餐","球場旁的 Stateside Live!（以前叫 Xfinity Live!）有很多餐廳和酒吧，賽前氣氛很好。"],
 ["19:00","NBA：湖人 @ 七六人 🏀","座位 104 區 Row 12。Prime Video 全國轉播，最後一場，好好享受。"]]},
 {n:9,d:"3/5",w:"五",c:"was",t:"費城 → 華盛頓",m:"Amtrak 10:55 → 12:52，傍晚看國家廣場",s:"華盛頓 Canopy by Hilton（Embassy Row），住 1 晚",i:[
 ["10:00","退房，叫車到 30th Street 站","約 10 分鐘。Amtrak 185 次 10:55 開，提早 20 分鐘到。"],
@@ -461,7 +462,7 @@ D:[
 ["10:30","史密森尼博物館","航空太空或自然史擇一，免費。航空太空要先上網拿免費時段票。從 Farragut West 搭藍／橘／銀線約 4 站到 Smithsonian 站（估）。"],
 ["13:00","午餐，自由活動","喬治城逛街，或再看一間博物館，累了就找咖啡店坐。想順路的話可去白宮遊客中心（免費、免預約，約 30–45 分鐘，開放時間出發前再確認）。"],
 ["17:30","晚餐：Dupont Circle","離飯店近，吃完直接拿行李。可選 Tabard Inn（美式）或 Iron Gate（地中海菜，1734 N St）；想吃 Shaw 的 The Dabney 要搭地鐵約 15–20 分鐘（估），要先訂位。"],
-["19:00","拿行李，去 IAD","兩個人叫一般 Uber 約 40–55 分鐘（估）；或走到 Farragut West 搭銀線直達，約 45–50 分鐘（估）。"],
+["19:00","拿行李，去 IAD","行李拿得動就走約 10 分鐘到 Farragut West 搭銀線直達，約 45–50 分鐘（估），週六每人最多 US$2.50，出發前先看有沒有施工。累了就叫一般 Uber，約 40–55 分鐘（估）。"],
 ["20:50","機場報到","BR03 23:55 起飛，國際線至少提前 3 小時。"],
 ["23:55","長榮 BR03 起飛","直飛回台，在機上補眠。"],
 ["3/8 06:05","抵達桃園","第二航廈，回家。"]]}
@@ -551,18 +552,20 @@ const COST={c:[
 const TABS=[["ov",'<svg viewBox="0 0 24 24"><path d="M4 6.5h16v3.2a2.3 2.3 0 0 0 0 4.6v3.2H4v-3.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M14 6.5v11" stroke-dasharray="2 2"/></svg>',"總覽"],["map",'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',"地圖"],["cal",'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',"月曆"],["days",'<svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17.5" r=".6"/></svg>',"行程"],["stay",'<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>',"住宿交通"],["cost",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.2c-.4-.9-1.4-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2 0 3 5.4 1.4 5.4 4.3 0 1.2-1.2 2.1-2.8 2.1-1.3 0-2.4-.6-2.8-1.6M12 6.5v1.3M12 16.4v1.3"/></svg>',"花費"],["notes",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/></svg>',"須知"]];
 const TODO=[["出發前一個月",[["esta","辦好 ESTA","出發前 72 小時以前要辦好。","2/22"],
 ["tix","確認三場球票都收到","打開 Ticketmaster、Bulls App 和七六人 App 確認，再各轉 1 張給同行朋友。",""],
+["fulton","訂 2/27 晚餐","芝加哥 Fulton Market，17:00，吃完去看公牛。",""],
 ["beddia","訂 Pizzeria Beddia","2/28 晚餐，費城 Fishtown。",""],
-["zahav","訂 Zahav","3/1 晚餐，很難訂。訂不到就在 Fishtown 隨意吃。",""],
+["zahav","訂 Zahav","3/1 晚餐，很難訂。台灣時間 2/2 凌晨 00:00 在 Resy 開放。24 小時內取消，每人收 US$25。","2/2"],
 ["dupont","訂 3/5 晚餐","華盛頓 Dupont Circle，週五晚上人多。",""],
-["indep","預約獨立廳時段票","3/2 上午，免費但有手續費。",""],
+["indep","預約獨立廳時段票","3/2 上午，30 天前開放，在 Recreation.gov 訂。每張手續費 US$1。","1/31"],
 ["magic","預約 Magic Gardens","3/3 下午 1 點左右。",""],
 ["air","拿航空太空博物館時段票","3/6 上午，免費。改去自然史博物館就不用。",""]]],
 ["住宿免費取消期限",[["chi","確認芝加哥 Airbnb 要留","過了期限，取消就要付錢。","2/11"],
 ["was","確認華盛頓 Canopy 要留","過了期限，取消就要付錢。","2/19"],
 ["phi","確認費城 Airbnb 要留","過了期限，取消就要付錢。","2/23"]]],
 ["出發前幾天",[["wx","看天氣預報","2 月底可能有暴風雪，航班和火車都可能延誤。",""],
+["pay","設定 Apple Pay 快速交通卡","三個人都要設，三個城市的地鐵都能直接刷。",""],
 ["pack","打包保暖衣物","羽絨外套、保暖內層、手套與防滑鞋。",""]]],
-["旅途中",[["bag1","看完公牛就收行李","隔天 06:00 要出門搭早班機。","2/27"],
+["旅途中",[["bag1","看公牛之前先收行李","隔天 06:00 要出門搭早班機。","2/27"],
 ["bag2","收好費城的行李","隔天早上搭火車，看湖人之前先收好。","3/4"]]]];
 const $=id=>document.getElementById(id);
 const HOL={"2/28":"和平紀念日","3/1":"和平紀念日補假"};
