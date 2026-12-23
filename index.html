@@ -258,6 +258,20 @@ a.cd.game{background:var(--c);color:#fff}
 .box li:first-child{border-top:0;padding-top:0}
 .box li>b:first-child{display:block;font:900 21px/1.3 var(--d);margin-bottom:4px}.box a{color:var(--accent)}
 
+/* 待辦清單 */
+.prog p{font-size:16px;font-weight:600}.prog b{font:900 46px/1 var(--d);margin-right:4px}
+.pbar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--ok);transition:width .35s var(--ease)}
+.tg{margin-top:36px}.tg h3{font:900 24px/1.2 var(--d);padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.td{display:flex;align-items:flex-start;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.td input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2.5px solid var(--mute);border-radius:9px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.td input::before{content:"";width:13px;height:7px;border:solid var(--bg);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.td input:checked{background:var(--ok);border-color:var(--ok)}.td input:checked::before{opacity:1}
+.td input:focus-visible{outline:3px solid var(--fly);outline-offset:2px}
+.tx{flex:1}.tx strong{display:block;font-size:17px;line-height:1.5}.tx small{display:block;font-size:14px;line-height:1.5;color:var(--mute)}
+.td em{flex:none;font:900 22px/28px var(--d);color:var(--red)}
+.td input:checked~.tx strong{text-decoration:line-through;color:var(--mute)}.td input:checked~em{color:var(--mute)}
+
 /* 花費 */
 .cs{border-radius:var(--r);background:var(--court);color:#fff;padding:22px 24px 24px}
 .cs>span{font-weight:600}
@@ -375,7 +389,7 @@ html.theme-anim *{transition:background-color .3s,color .3s,border-color .3s,fil
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="trip-map.js?v=6"></script>
 <script src="trip-leaflet.js?v=10"></script>
-<script src="en.js?v=38"></script>
+<script src="en.js?v=40"></script>
 <script>
 const PLANS={
 c:{title:"美東七六人追球之旅 芝加哥・費城版 2027.02.25–03.08",play:[["chi","2/25–2/28",3],["fly","2h05"],["phi","2/28–3/5",5],["train","1h57"],["was","3/5–3/6",1]],
@@ -388,7 +402,7 @@ flights:[{"k":"去程","a":"長榮 BR056","c":"#00664a","m":"fly","f":["TPE","�
 {"k":"火車","a":"Amtrak 185","c":"#00557f","m":"train","f":["PHL","30th Street","10:55","3/5","週五"],"t":["WAS","Union Station","12:52","3/5","週五"],"u":"1h57","n":"2 位旅客；朋友同時間搭 Keystone 646 去紐約"},
 {"k":"回程","a":"長榮 BR03","c":"#00664a","m":"fly","f":["IAD","華盛頓杜勒斯","23:55","3/6","週六"],"t":["TPE","桃園第二航廈","06:05","3/8","週一"],"u":"17h10","n":""},
 {"k":"朋友提早回程","a":"長榮 BR031","c":"#4b5563","m":"fly","f":["JFK","紐約第 1 航廈","00:05","3/6","週六"],"t":["TPE","桃園第二航廈","06:20","3/7","週日"],"u":"17h15","n":"已改票，經濟艙 S 艙；3/5 白天從費城搭 Amtrak 到紐約，晚上去機場，所以 3/5 深夜就要上飛機"}],
-transport:"<h2>城市間交通（全程不租車）</h2>\n<div class=\"box\"><ul>\n<li><b>2/28 芝加哥 → 費城</b>：搭飛機，ORD → PHL 直飛約 2 小時 5 分，時差 +1 小時（費城比芝加哥快）。機場線（SEPTA）到 Center City 約 25–30 分鐘。</li>\n<li><b>3/5 費城 → 華盛頓</b>：搭 Amtrak Northeast Regional 185 次，10:55 從 30th Street 站出發，12:52 抵達 Union Station，約 2 小時，2 位旅客（朋友已退票）。</li>\n<li><b>朋友 3/5 費城 → 紐約</b>：跟我們一起到 30th Street 站，搭 10:55 的 Keystone 646 往北到紐約 Penn Station（12:19 抵達，約 1 小時 24 分）；晚上再搭 LIRR 加 AirTrain 去 JFK，約 1 小時。他的回程改成 3/6 00:05 紐約 JFK 的 BR031，不跟我們去華盛頓。</li>\n<li><b>不租車</b>全程不租車，避開冬季開車的風險。芝加哥、費城、華盛頓都用地鐵與叫車，不用停車費。</li>\n<li><b>班機緩衝</b>2/28 到 3/3 第一場費城球賽之間有 3 天緩衝，萬一 2/28 的班機取消，還來得及改飛。</li>\n<li><b>天氣風險</b>2 月底東北部有暴風雪風險，航班與火車都可能延誤，出發前看天氣預報，行程保留彈性。</li>\n</ul></div>\n\n<h2>出發前確認</h2>\n<div class=\"box warn\"><ul>\n<li><b>ESTA</b>ESTA 在出發前 72 小時以前辦好。</li>\n<li><b>球票</b>三場球票已在 TickPick 買好（每場 3 張連號）。出發前打開 Ticketmaster 或七六人 App，確認三場都已接收；進場用手機出示，可以先在 App 裡各轉 1 張給同行朋友。球場禁帶大背包，行李記得先放飯店。</li>\n<li><b>2/27 公牛主場</b>2/27 公牛主場開賽是芝加哥時間晚上 7:00（美東 8:00），United Center 在市區西邊，賽後人多，先查好回程的公車、地鐵或叫車。</li>\n<li><b>2/28 早班機</b>2/28 要搭早班機，2/27 看完球回飯店就先把行李收好，隔天直接出門。</li>\n<li><b>回程 BR03</b>回程 BR03 是 3/6 23:55 起飛，所以 3/5 要在華盛頓住一晚，3/6 退房後白天逛景點，傍晚前往機場。</li>\n<li><b>改票</b>長榮華盛頓航線每週只飛四班，改票空間比較小。</li>\n<li><b>朋友提早回程</b>朋友的回程改成 3/6 00:05 從紐約 JFK 起飛（3/5 深夜），3/5 在 30th Street 站跟我們分開，不住華盛頓。</li>\n</ul></div>\n\n",
+transport:"<h2>城市間交通（全程不租車）</h2>\n<div class=\"box\"><ul>\n<li><b>2/28 芝加哥 → 費城</b>：搭飛機，ORD → PHL 直飛約 2 小時 5 分，時差 +1 小時（費城比芝加哥快）。機場線（SEPTA）到 Center City 約 25–30 分鐘。</li>\n<li><b>3/5 費城 → 華盛頓</b>：搭 Amtrak Northeast Regional 185 次，10:55 從 30th Street 站出發，12:52 抵達 Union Station，約 2 小時，2 位旅客（朋友已退票）。</li>\n<li><b>朋友 3/5 費城 → 紐約</b>：跟我們一起到 30th Street 站，搭 10:55 的 Keystone 646 往北到紐約 Penn Station（12:19 抵達，約 1 小時 24 分）；晚上再搭 LIRR 加 AirTrain 去 JFK，約 1 小時。他的回程改成 3/6 00:05 紐約 JFK 的 BR031，不跟我們去華盛頓。</li>\n<li><b>不租車</b>全程不租車，避開冬季開車的風險。芝加哥、費城、華盛頓都用地鐵與叫車，不用停車費。</li>\n<li><b>班機緩衝</b>2/28 到 3/3 第一場費城球賽之間有 3 天緩衝，萬一 2/28 的班機取消，還來得及改飛。</li>\n<li><b>天氣風險</b>2 月底東北部有暴風雪風險，航班與火車都可能延誤，出發前看天氣預報，行程保留彈性。</li>\n</ul></div>\n\n<h2>出發前確認</h2>\n<div class=\"box warn\"><ul>\n<li><b>球場規定</b>進場用手機出示票。球場禁帶大背包，行李記得先放住處。</li>\n<li><b>2/27 公牛主場</b>2/27 公牛主場開賽是芝加哥時間晚上 7:00（美東 8:00），United Center 在市區西邊，賽後人多，先查好回程的公車、地鐵或叫車。</li>\n<li><b>回程 BR03</b>回程 BR03 是 3/6 23:55 起飛，所以 3/5 要在華盛頓住一晚，3/6 退房後白天逛景點，傍晚前往機場。</li>\n<li><b>改票</b>長榮華盛頓航線每週只飛四班，改票空間比較小。</li>\n<li><b>朋友提早回程</b>朋友的回程改成 3/6 00:05 從紐約 JFK 起飛（3/5 深夜），3/5 在 30th Street 站跟我們分開，不住華盛頓。</li>\n</ul></div>\n\n",
 C:{chi:"芝加哥",phi:"費城",was:"華盛頓"},
 D:[
 {n:1,d:"2/25",w:"四",c:"chi",t:"抵達芝加哥",m:"TPE → ORD，晚上到，直接休息",s:"芝加哥 Logan Square（Airbnb）",i:[
@@ -529,12 +543,27 @@ const COST={c:[
 ["機票","國內段｜芝加哥 → 費城","美國航空 AA 2974，2/28（US$270.40）","NT$",9033,"已收款"],
 ["住宿","芝加哥住宿｜Airbnb 兩房（3 晚）","2/25–2/28，含稅 US$536.78，3 人平分；2/11 前可免費取消<br><a href='https://www.airbnb.com/rooms/31509848?check_in=2027-02-25&check_out=2027-02-28&adults=3' target='_blank' rel='noopener'>Airbnb 房源 ↗</a>","US$",178.93,"2/3 扣款"],
 ["住宿","費城住宿｜Airbnb 三房（5 晚）","2/28–3/5，含稅 US$866.71，3 人平分；2/23 前可免費取消<br><a href='https://www.airbnb.com/rooms/1348695905857602097?check_in=2027-02-28&check_out=2027-03-05&adults=3' target='_blank' rel='noopener'>Airbnb 房源 ↗</a>","US$",288.90,"2/16 扣款"],
-["交通","費城 → 華盛頓｜Amtrak","185 次，3/5，原 3 人共 NT$2,897；朋友的座位已退票，退款 US$18.70 入帳後再調整，之後 2 位旅客搭乘","NT$",966,"已收款"],
+["交通","費城 → 華盛頓｜Amtrak","185 次，3/5，3 人共 NT$2,897，平分；朋友改去紐約，座位已退票，US$18 已退給朋友，由 2 位旅客搭乘","NT$",966,"已收款"],
 ["球票","2/27 籃網 @ 公牛｜3 張","United Center 121 區 Row 10，TickPick US$654（已折抵 $39），刷卡 NT$21,616＋國外交易手續費 NT$324，共 NT$21,940，3 人平分","NT$",7313.33,"已收款"],
 ["球票","3/3 黃蜂 @ 七六人｜3 張","Club C3 區 Row 7 Seat 10–12，含 US$25 餐飲額度（掃 Voucher），TickPick US$484（已折抵 $278），刷卡 NT$15,997＋國外交易手續費 NT$240，共 NT$16,237，3 人平分","NT$",5412.33,"已收款"],
 ["球票","3/4 湖人 @ 七六人｜3 張","104 區 Row 12，TickPick US$1,833，刷卡 NT$60,584＋國外交易手續費 NT$909，共 NT$61,493，3 人平分","NT$",20497.67,"已收款"]
 ]};
 const TABS=[["ov",'<svg viewBox="0 0 24 24"><path d="M4 6.5h16v3.2a2.3 2.3 0 0 0 0 4.6v3.2H4v-3.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M14 6.5v11" stroke-dasharray="2 2"/></svg>',"總覽"],["map",'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',"地圖"],["cal",'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',"月曆"],["days",'<svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17.5" r=".6"/></svg>',"行程"],["stay",'<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>',"住宿交通"],["cost",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.2c-.4-.9-1.4-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2 0 3 5.4 1.4 5.4 4.3 0 1.2-1.2 2.1-2.8 2.1-1.3 0-2.4-.6-2.8-1.6M12 6.5v1.3M12 16.4v1.3"/></svg>',"花費"],["notes",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/></svg>',"須知"]];
+const TODO=[["出發前一個月",[["esta","辦好 ESTA","出發前 72 小時以前要辦好。","2/22"],
+["tix","確認三場球票都收到","打開 Ticketmaster、Bulls App 和七六人 App 確認，再各轉 1 張給同行朋友。",""],
+["beddia","訂 Pizzeria Beddia","2/28 晚餐，費城 Fishtown。",""],
+["zahav","訂 Zahav","3/1 晚餐，很難訂。訂不到就在 Fishtown 隨意吃。",""],
+["dupont","訂 3/5 晚餐","華盛頓 Dupont Circle，週五晚上人多。",""],
+["indep","預約獨立廳時段票","3/2 上午，免費但有手續費。",""],
+["magic","預約 Magic Gardens","3/3 下午 1 點左右。",""],
+["air","拿航空太空博物館時段票","3/6 上午，免費。改去自然史博物館就不用。",""]]],
+["住宿免費取消期限",[["chi","確認芝加哥 Airbnb 要留","過了期限，取消就要付錢。","2/11"],
+["was","確認華盛頓 Canopy 要留","過了期限，取消就要付錢。","2/19"],
+["phi","確認費城 Airbnb 要留","過了期限，取消就要付錢。","2/23"]]],
+["出發前幾天",[["wx","看天氣預報","2 月底可能有暴風雪，航班和火車都可能延誤。",""],
+["pack","打包保暖衣物","羽絨外套、保暖內層、手套與防滑鞋。",""]]],
+["旅途中",[["bag1","看完公牛就收行李","隔天 06:00 要出門搭早班機。","2/27"],
+["bag2","收好費城的行李","隔天早上搭火車，看湖人之前先收好。","3/4"]]]];
 const $=id=>document.getElementById(id);
 const HOL={"2/28":"和平紀念日","3/1":"和平紀念日補假"};
 let cur=null,tab="ov",day=1;
@@ -618,6 +647,22 @@ ${cats.map(c=>`<section class="cg"><h3><span>${c}</span><span>${LANG==="en"?all(
 <p class="cn">金額為每人，台幣為實際刷卡金額，含國外交易手續費；美金項目扣款後再換算成台幣。</p>`;
  trDom($("cost"));
 }
+let done=(()=>{try{const v=JSON.parse(localStorage.getItem("todo")||"[]");return new Set(Array.isArray(v)?v:[])}catch(e){return new Set()}})();
+function todoHtml(){
+ return `<h2 class="pt">出發前確認</h2><div class="prog"><p><b id="tdn"></b> <span>件完成</span></p><div class="pbar"><i id="tdb"></i></div></div>
+${TODO.map(g=>`<section class="tg"><h3>${g[0]}</h3>${g[1].map(t=>`<label class="td"><input type="checkbox" id="td-${t[0]}" data-td="${t[0]}"${done.has(t[0])?" checked":""}><span class="tx"><strong>${t[1]}</strong><small>${t[2]}</small></span>${t[3]?`<em>${t[3]}</em>`:""}</label>`).join("")}</section>`).join("")}
+<p class="cn">打勾只會存在這支手機或這台電腦。</p>`;
+}
+function paintTodo(){
+ const all=TODO.flatMap(g=>g[1].map(t=>t[0])),n=all.filter(i=>done.has(i)).length;
+ $("tdn").textContent=n+" / "+all.length;$("tdb").style.width=n/all.length*100+"%";
+}
+document.addEventListener("change",e=>{
+ const c=e.target.closest("[data-td]");if(!c)return;
+ done[c.checked?"add":"delete"](c.dataset.td);
+ try{localStorage.setItem("todo",JSON.stringify([...done]))}catch(x){}
+ paintTodo();
+});
 function renderDays(P){
  if(!P.D.some(x=>x.n===day))day=1;
  $("dchips").innerHTML=P.D.map(x=>`<button class="dchip${x.n===day?" on":""}${x.g?" g":""}" style="--c:var(--${x.c})" data-day="${x.n}" role="tab" aria-selected="${x.n===day}"><b>${x.d}</b><span>${P.C[x.c]}</span></button>`).join("");
@@ -675,7 +720,7 @@ function render(k){
   return `<div style="--c:var(--${a[0]})"><b>${tr(a[1])}</b>${m?`<strong>${m[1].replace("-","−")}° ～ ${m[2].replace("-","−")}°</strong>`.replace(" ～ ",'<span> / </span>'):""}<p>${d.charAt(0).toUpperCase()+d.slice(1)}</p></div>`}).join("")+`<div class="wear" style="--c:var(--ink)"><b>${tr("穿著建議")}</b><p>${tr("羽絨外套、保暖內層、手套與防滑鞋。")}</p></div>`;
  const at=P.transport.indexOf("<h2>出發前確認</h2>");
  $("transport").innerHTML=P.transport.slice(0,at);
- $("notes").innerHTML=P.transport.slice(at);
+ $("notes").innerHTML=todoHtml()+P.transport.slice(at).replace("<h2>出發前確認</h2>","<h2>注意事項</h2>");paintTodo();
  trDom($("transport"));trDom($("notes"));
  document.querySelectorAll(".box li>b:first-child").forEach(b=>{const t=b.nextSibling;if(t&&t.nodeType===3)t.nodeValue=t.nodeValue.replace(/^\s*[：:]\s*/,"")});renderCost(k);
  applyStatic();
