@@ -100,7 +100,7 @@ function relabel(){
  var a=q("fit"),b=q("tw"),c=q("style");
  if(a)a.textContent=T("回到行程");if(b)b.textContent=T("全球視角");if(c)c.textContent=T(st.style==="gray"?"樣式：簡約":"樣式：彩色");
 }
-function fit(){if(st.map&&st.box)st.map.fitBounds(st.box,{maxZoom:7,animate:true,padding:[20,20]})}
+function fit(){if(st.map&&st.box)st.map.fitBounds(st.box,{maxZoom:7,animate:true,paddingTopLeft:[24,20],paddingBottomRight:[78,56]})}
 function world(){if(!st.map)return;st.map.fitBounds(L.latLngBounds([TPE,ORD,IAD,[15,-238],[50,-70]]).pad(.05),{animate:true})}
 window.TripLive={
  available:function(){return!!window.L},
