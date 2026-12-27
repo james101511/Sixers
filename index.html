@@ -445,7 +445,7 @@ html.theme-anim *{transition:background-color .3s,color .3s,border-color .3s,fil
 <script src="trip-leaflet.js?v=10"></script>
 <script src="skyline.js?v=1"></script>
 <script src="arena.js?v=1"></script>
-<script src="en.js?v=43"></script>
+<script src="en.js?v=44"></script>
 <script>
 const PLANS={
 c:{title:"美東七六人追球之旅 芝加哥・費城版 2027.02.25–03.08",play:[["chi","2/25–2/28",3],["fly","2h05"],["phi","2/28–3/5",5],["train","1h57"],["was","3/5–3/6",1]],
@@ -469,11 +469,11 @@ D:[
 ["13:00","千禧公園・雲門＋芝加哥藝術博物館","先拍鏡面大豆，再進博物館挑印象派等喜歡的展區看，約 2 小時，不用全部看完。"],
 ["16:00","Garrett 爆米花，河畔散步","起司加焦糖的混合口味。天冷就逛室內，累了先回 Airbnb 休息。"],
 ["18:30","晚餐：Labriola 深盤披薩","已訂位 18:30，3 位。535 N Michigan Ave，從河畔走過去很順，最近的地鐵是紅線 Grand 站。深盤要烤比較久，坐下先點。"]]},
-{n:3,d:"2/27",w:"六",c:"chi",g:1,t:"芝加哥｜籃網 @ 公牛",m:"白天輕鬆，傍晚去 West Loop 吃飯看球",s:"芝加哥 Logan Square（Airbnb）",i:[
+{n:3,d:"2/27",w:"六",c:"chi",g:1,t:"芝加哥｜籃網 @ 公牛",m:"白天輕鬆，傍晚吃 Italian beef 再看球",s:"芝加哥 Logan Square（Airbnb）",i:[
 ["10:30","早午餐，逛 Wicker Park","藍線三站到 Damen 站，街上有咖啡店、唱片行、古著店，逛累就回去休息。"],
 ["14:30","回 Airbnb 休息，先收行李","晚上看球，下午留點體力。看完球大約 22:00 後才到家，明天 06:00 出門，行李現在就收好。"],
-["17:00","晚餐：West Loop／Fulton Market","叫車約 15 分鐘。這一帶餐廳很多，但週六又有球賽，要先訂位。Au Cheval 的漢堡很有名，不過不收訂位，賽前去排有風險。"],
-["18:15","前往 United Center","從 Fulton Market 叫車約 10 分鐘。只能用手機票進場，先在 Bulls App 或 Ticketmaster 打開票。"],
+["16:30","晚餐：Al's #1 Italian Beef","搭藍線往市區，下車走到 1079 W Taylor St，全程約 40 分鐘。義式牛肉三明治是芝加哥名物，櫃檯點餐、不用訂位，座位不多。"],
+["18:00","前往 United Center","從 Al's 叫車約 10 分鐘。只能用手機票進場，先在 Bulls App 或 Ticketmaster 打開票。"],
 ["19:00","NBA：籃網 @ 公牛 🏀","芝加哥時間 7:00 開賽，座位 121 區 Row 10。外面有麥可・喬丹雕像可以拍。賽後叫車回去，早點睡，明天搭早班機。"]]},
 {n:4,d:"2/28",w:"日",c:"phi",t:"芝加哥 → 費城",m:"AA 2974 08:40 → 11:45，下午入住休息",s:"費城 Northern Liberties（Airbnb）",i:[
 ["06:00","退房，前往 ORD","叫車到機場約 25 分鐘，航廈 3。Logan Square 站在施工，有行李不建議搭藍線。"],
@@ -570,7 +570,6 @@ const COST={c:[
 const TABS=[["ov",'<svg viewBox="0 0 24 24"><path d="M4 6.5h16v3.2a2.3 2.3 0 0 0 0 4.6v3.2H4v-3.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M14 6.5v11" stroke-dasharray="2 2"/></svg>',"總覽"],["map",'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',"地圖"],["cal",'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',"月曆"],["days",'<svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17.5" r=".6"/></svg>',"行程"],["stay",'<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>',"住宿交通"],["cost",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.2c-.4-.9-1.4-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2 0 3 5.4 1.4 5.4 4.3 0 1.2-1.2 2.1-2.8 2.1-1.3 0-2.4-.6-2.8-1.6M12 6.5v1.3M12 16.4v1.3"/></svg>',"花費"],["notes",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/></svg>',"須知"]];
 const TODO=[["出發前一個月",[["esta","辦好 ESTA","出發前 72 小時以前要辦好。","2/22"],
 ["tix","確認三場球票都收到","打開 Ticketmaster、Bulls App 和七六人 App 確認，再各轉 1 張給同行朋友。",""],
-["fulton","訂 2/27 晚餐","芝加哥 Fulton Market，17:00，吃完去看公牛。",""],
 ["beddia","訂 Pizzeria Beddia","2/28 晚餐，費城 Fishtown。",""],
 ["zahav","訂 Zahav","3/1 晚餐，很難訂。台灣時間 2/2 凌晨 00:00 在 Resy 開放。24 小時內取消，每人收 US$25。","2/2"],
 ["dupont","訂 3/5 晚餐","華盛頓 Dupont Circle，週五晚上人多。",""],
