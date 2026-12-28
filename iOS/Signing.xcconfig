@@ -1,0 +1,4 @@
+// 要裝到自己的手機時，建立 iOS/Signing.local.xcconfig（不會進 git），寫一行：DEVELOPMENT_TEAM = 你的 Team ID
+PRODUCT_BUNDLE_IDENTIFIER = com.james101511.sixerstrip
+CODE_SIGN_STYLE = Automatic
+#include? "Signing.local.xcconfig"

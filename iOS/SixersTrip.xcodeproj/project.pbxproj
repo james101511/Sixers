@@ -1,0 +1,230 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5176E250000000000000001E /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 5176E2500000000000000014 /* index.html */; };
+		5176E250000000000000001F /* en.js in Resources */ = {isa = PBXBuildFile; fileRef = 5176E2500000000000000015 /* en.js */; };
+		5176E2500000000000000020 /* arena.js in Resources */ = {isa = PBXBuildFile; fileRef = 5176E2500000000000000016 /* arena.js */; };
+		5176E2500000000000000021 /* skyline.js in Resources */ = {isa = PBXBuildFile; fileRef = 5176E2500000000000000017 /* skyline.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5176E250000000000000000A /* SixersTrip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SixersTrip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5176E250000000000000000B /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		5176E2500000000000000014 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "index.html"; path = "../index.html"; sourceTree = SOURCE_ROOT; };
+		5176E2500000000000000015 /* en.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "en.js"; path = "../en.js"; sourceTree = SOURCE_ROOT; };
+		5176E2500000000000000016 /* arena.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "arena.js"; path = "../arena.js"; sourceTree = SOURCE_ROOT; };
+		5176E2500000000000000017 /* skyline.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "skyline.js"; path = "../skyline.js"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5176E250000000000000000C /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXGroup section */
+		5176E2500000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				5176E250000000000000000C /* App */,
+				5176E2500000000000000003 /* Website */,
+				5176E250000000000000000B /* Signing.xcconfig */,
+				5176E2500000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5176E2500000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5176E250000000000000000A /* SixersTrip.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5176E2500000000000000003 /* Website */ = {
+			isa = PBXGroup;
+			children = (
+				5176E2500000000000000014 /* index.html */,
+				5176E2500000000000000015 /* en.js */,
+				5176E2500000000000000016 /* arena.js */,
+				5176E2500000000000000017 /* skyline.js */,
+			);
+			name = Website;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5176E2500000000000000004 /* SixersTrip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5176E2500000000000000029;
+			buildPhases = (
+				5176E2500000000000000005 /* Sources */,
+				5176E2500000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5176E250000000000000000C /* App */,
+			);
+			name = SixersTrip;
+			productName = SixersTrip;
+			productReference = 5176E250000000000000000A /* SixersTrip.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5176E2500000000000000007 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1640;
+			};
+			buildConfigurationList = 5176E2500000000000000028;
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hant",
+				en,
+				Base,
+			);
+			mainGroup = 5176E2500000000000000001;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5176E2500000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5176E2500000000000000004 /* SixersTrip */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5176E2500000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5176E250000000000000001E /* index.html in Resources */,
+				5176E250000000000000001F /* en.js in Resources */,
+				5176E2500000000000000020 /* arena.js in Resources */,
+				5176E2500000000000000021 /* skyline.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5176E2500000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5176E2500000000000000032 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		5176E2500000000000000033 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		5176E2500000000000000034 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5176E250000000000000000B /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "追球之旅";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5176E2500000000000000035 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5176E250000000000000000B /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "追球之旅";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5176E2500000000000000028 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5176E2500000000000000032 /* Debug */,
+				5176E2500000000000000033 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5176E2500000000000000029 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5176E2500000000000000034 /* Debug */,
+				5176E2500000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5176E2500000000000000007 /* Project object */;
+}
